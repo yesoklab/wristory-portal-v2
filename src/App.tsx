@@ -605,6 +605,14 @@ const App: React.FC = () => {
               <Mail size={12} className="text-cyan-400" />
               <span className="font-mono">yesoklab@gmail.com</span>
             </a>
+            <a 
+              href="mailto:wakk5252@gmail.com" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+              title="Personal & Paragraph Publishing Contact"
+            >
+              <Mail size={12} className="text-amber-400" />
+              <span className="font-mono">wakk5252@gmail.com</span>
+            </a>
           </div>
 
           {/* Clean Contract Badges & Mission Statement */}
