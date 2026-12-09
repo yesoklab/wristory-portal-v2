@@ -21,7 +21,8 @@ import {
   Download,
   FileText,
   Linkedin,
-  Layers
+  Layers,
+  Music
 } from 'lucide-react';
 import { translations, Lang } from '../lib/translations';
 import {
@@ -45,11 +46,23 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
 
   const UNISWAP_SWAP_URL = 'https://app.uniswap.org/swap?outputCurrency=0x9DE688b818d1755F4Daf82d25662Da1bBEdd17b7&chain=base';
 
-  // Latest Minted Spotlight: Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art
-  const AHN_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreictf5iv6wmhkd556sbfpqvqa4fipq63zslnok3iylv2ryvuokuvwe';
-  const AHN_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafkreictf5iv6wmhkd556sbfpqvqa4fipq63zslnok3iylv2ryvuokuvwe';
-  const AHN_OPENSEA = 'https://opensea.io/item/base/0x7fd83bf061878f7c8c1b07dbae14ce639f3dce43/1';
-  const AHN_OBJKT = 'https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/46';
+  // Featured New Mint #1: WRISTORY AI Agent 3D Security Architecture #1
+  const AI_SEC_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
+  const AI_SEC_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
+  const AI_SEC_OBJKT = 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16';
+  const AI_SEC_NEAR = 'https://nearblocks.io/address/wristory.near';
+
+  // Featured New Mint #2: HANGUL CLOCK (1446)
+  const HANGUL_CLOCK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
+  const HANGUL_CLOCK_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
+  const HANGUL_CLOCK_HIGHLIGHT = 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374';
+
+  // Cypherpunk Choir Music Stage: Keepers of the Signal (Don't You Worry, Bitcoin)
+  const MUSIC_VIDEO_IPFS = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiej2vvan5n2upjb5hsxkahq5vwggvdua6aydgejanz2hzsowyh7ai';
+  const MUSIC_COVER_IPFS = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiboz4utjxmfxg6kod3brkehm7o4fvfh6v3fsieh2kodgxngmzxzaq';
+  const MUSIC_SUNO_EMBED = 'https://suno.com/embed/3f31bf99-5dea-4816-b60e-68d392207daf';
+  const MUSIC_SUNO_SONG = 'https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf';
+  const MUSIC_PAGE_URL = 'https://www.wristory.co.kr/music/index.html';
 
   // Connected Archive Links
   const PARAGRAPH_URL = 'https://paragraph.com/@wristory-portal-v2';
@@ -61,6 +74,17 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
 
   // Prior Curated Collections (Direct Marketplace Index)
   const archiveCollections = [
+    {
+      id: 'ahn',
+      chain: 'Base · Tezos',
+      title: lang === 'ko' ? '하얼빈의 메아리: 안중근 의사 (1909.10.26) — 1-Bit 픽셀아트' : 'Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art',
+      spec: lang === 'ko' ? '240×320 순수 온체인 1-비트 비트맵 · 64프레임 심리스 루프' : 'Pure On-Chain 240×320 1-Bit Bitmap · 64-Frame Seamless Loop',
+      links: [
+        { label: 'OpenSea (Base #1)', url: 'https://opensea.io/item/base/0x7fd83bf061878f7c8c1b07dbae14ce639f3dce43/1' },
+        { label: 'Objkt (#46)', url: 'https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/46' },
+        { label: 'GIF IPFS', url: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreictf5iv6wmhkd556sbfpqvqa4fipq63zslnok3iylv2ryvuokuvwe' }
+      ]
+    },
     {
       id: 'homeland',
       chain: 'Base · Tezos',
@@ -107,6 +131,13 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   // Serialized Essays (Paragraph + Cross-Posted Channels)
   const archiveEssays = [
     {
+      issue: 'Archive #03',
+      date: '2026.11.29',
+      title: "Satoshi's Inbox: Three People, Three Pieces of Bitcoin's Puzzle",
+      subtitle: 'Adam Back (Hashcash) · Nick Szabo (Bit Gold, Smart Contracts) · Wei Dai (b-money)',
+      url: PARAGRAPH_URL
+    },
+    {
       issue: 'Archive #02',
       date: '2026.11.28',
       title: 'Sitting on the Living Room Floor: The Cypherpunks',
@@ -125,13 +156,6 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
       date: '2026.11.27',
       title: lang === 'ko' ? "두 바퀴로 가는 자동차: 우리는 왜 '암호화폐'의 뿌리를 다시 묻는가?" : "Asking Again About the Roots of Cryptocurrency",
       subtitle: lang === 'ko' ? 'YesOkLab 암호화폐 역사 아카이브 연재 서문' : 'YesOkLab Archive Serialization Prologue',
-      url: PARAGRAPH_URL
-    },
-    {
-      issue: 'Special',
-      date: '2026.11.28',
-      title: 'YesOkLab Archive 10 Years Before Bitcoin',
-      subtitle: 'The Cypherpunks Who Tried to Kill the Central Switch',
       url: PARAGRAPH_URL
     }
   ];
@@ -153,7 +177,9 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [isInteractiveMode, setIsInteractiveMode] = useState<boolean>(false);
   const [copiedContract, setCopiedContract] = useState<boolean>(false);
 
-  // Collapsed-by-default Disclosures for Token Details ($WR / $BRAHMS) and Verification Docs
+  // Spotlight Switcher & Collapsed-by-Default Disclosures
+  const [selectedMintTab, setSelectedMintTab] = useState<'AI_SECURITY' | 'HANGUL_CLOCK'>('AI_SECURITY');
+  const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
   const [selectedTokenTab, setSelectedTokenTab] = useState<'WR' | 'BRAHMS'>('WR');
@@ -274,14 +300,14 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
         </div>
       </section>
 
-      {/* 2. Latest Minting Spotlight (Focused Single Work: Ahn Jung-geun 1-Bit Pixel Art) */}
+      {/* 2. Latest Minting Spotlight (Focused Switcher: AI Agent 3D Security #1 & HANGUL CLOCK 1446) */}
       <section id="latest-mint" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-800 pb-4">
           <div className="text-left space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
               <span>{t.dualSection.badge}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-slate-400">Nov 26, 2026</span>
+              <span className="text-slate-400">Dec 2026</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
               {t.dualSection.title}
@@ -290,141 +316,277 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               {t.dualSection.subtitle}
             </p>
           </div>
-          <button
-            onClick={() => onNavigate('COLLECTIONS')}
-            className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer"
-          >
-            <Layers size={13} />
-            <span>{lang === 'ko' ? '전체 아카이브 (5작품) 보기' : 'Full Archive (5 Works)'}</span>
-            <ArrowUpRight size={13} />
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
+            <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('AI_SECURITY')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'AI_SECURITY'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                01 · AI Security #1
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('HANGUL_CLOCK')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'HANGUL_CLOCK'
+                    ? 'bg-amber-600 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                02 · HANGUL CLOCK (1446)
+              </button>
+            </div>
+            <button
+              onClick={() => onNavigate('COLLECTIONS')}
+              className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ml-1"
+            >
+              <Layers size={13} />
+              <span>{lang === 'ko' ? '전체 아카이브 (7작품)' : 'Full Archive (7 Works)'}</span>
+              <ArrowUpRight size={13} />
+            </button>
+          </div>
         </div>
 
-        {/* Single Focal Work Showcase */}
-        <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-            {/* Left: Crisp 1-Bit Pixel Art GIF Viewer */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
-              <div
-                onClick={() => openLightbox(
-                  'ahn',
-                  t.artworks.ahn.title,
-                  t.artworks.ahn.subtitle,
-                  AHN_GIF,
-                  AHN_GIF_FALLBACK,
-                  t.artworks.ahn.openseaBtn,
-                  AHN_OPENSEA
-                )}
-                className="relative aspect-[3/4] max-h-[460px] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
-                title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
-              >
-                <img
-                  src={AHN_GIF}
-                  alt={t.artworks.ahn.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain bg-black"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = AHN_GIF_FALLBACK;
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
-                  <span className="font-mono text-amber-200">240×320 · 1-BIT · 64-FRAME LOOP</span>
-                  <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
-                    <Maximize2 size={12} className="text-amber-400" />
-                    <span>HD</span>
-                  </span>
+        {/* Focused Showcase: Selected New Mint */}
+        {selectedMintTab === 'AI_SECURITY' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'aiSecurity',
+                    t.artworks.aiSecurity.title,
+                    t.artworks.aiSecurity.subtitle,
+                    AI_SEC_GIF,
+                    AI_SEC_GIF_FALLBACK,
+                    t.artworks.aiSecurity.objktBtn,
+                    AI_SEC_OBJKT
+                  )}
+                  className="relative aspect-[16/9] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={AI_SEC_GIF}
+                    alt={t.artworks.aiSecurity.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = AI_SEC_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-cyan-300">3D WEBGL · SESSION KEY → TEE → MPC → CHAIN</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-amber-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Right: Narrative & Direct Marketplace Links */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                  <span className="text-blue-400 font-semibold">Base ERC-721 (Token #1)</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-amber-300 font-semibold">Tezos FA2 (Objkt #46)</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Zero External Assets</span>
-                </div>
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-amber-300 font-semibold">Tezos Objkt (#16 · 45 Eds)</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">NEAR Protocol (wristory.near)</span>
+                  </div>
 
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-                    {t.artworks.ahn.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                    {t.artworks.ahn.subtitle}
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.aiSecurity.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.aiSecurity.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
+                    {t.artworks.aiSecurity.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.aiSecurity.desc}
                   </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.aiSecurity.detail1}</div>
+                    <div className="truncate">{t.artworks.aiSecurity.detail2}</div>
+                  </div>
                 </div>
 
-                <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-amber-200/95 italic leading-relaxed">
-                  {t.artworks.ahn.quote}
-                </blockquote>
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={AI_SEC_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} className="text-yellow-200" />
+                      <span>{t.artworks.aiSecurity.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={AI_SEC_NEAR}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.aiSecurity.nearBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {t.artworks.ahn.desc}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
-                  <div className="truncate">{t.artworks.ahn.detail1}</div>
-                  <div className="truncate">{t.artworks.ahn.detail2}</div>
-                </div>
-              </div>
-
-              {/* Action Links */}
-              <div className="space-y-2.5 pt-4 border-t border-slate-800">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a
-                    href={AHN_OPENSEA}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                  >
-                    <Sparkles size={14} className="text-amber-300" />
-                    <span>{t.artworks.ahn.openseaBtn}</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                  <a
-                    href={AHN_OBJKT}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-4 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                  >
-                    <span>{t.artworks.ahn.objktBtn}</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <a
-                    href={AHN_GIF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
-                  >
-                    <span>{t.artworks.ahn.ipfsBtn}</span>
-                    <ExternalLink size={11} />
-                  </a>
-                  <button
-                    onClick={() => openLightbox(
-                      'ahn',
-                      t.artworks.ahn.title,
-                      t.artworks.ahn.subtitle,
-                      AHN_GIF,
-                      AHN_GIF_FALLBACK,
-                      t.artworks.ahn.openseaBtn,
-                      AHN_OPENSEA
-                    )}
-                    className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Maximize2 size={11} className="text-amber-400" />
-                    <span>{t.modal.hdView}</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={AI_SEC_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.aiSecurity.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'aiSecurity',
+                        t.artworks.aiSecurity.title,
+                        t.artworks.aiSecurity.subtitle,
+                        AI_SEC_GIF,
+                        AI_SEC_GIF_FALLBACK,
+                        t.artworks.aiSecurity.objktBtn,
+                        AI_SEC_OBJKT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-amber-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        ) : (
+          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'hangulClock',
+                    t.artworks.hangulClock.title,
+                    t.artworks.hangulClock.subtitle,
+                    HANGUL_CLOCK_GIF,
+                    HANGUL_CLOCK_GIF_FALLBACK,
+                    t.artworks.hangulClock.mintBtn,
+                    HANGUL_CLOCK_HIGHLIGHT
+                  )}
+                  className="relative aspect-[9/16] max-h-[480px] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={HANGUL_CLOCK_GIF}
+                    alt={t.artworks.hangulClock.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = HANGUL_CLOCK_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-amber-200">1446 HUNMINJEONGEUM · LIVE TIMEPIECE</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-amber-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-emerald-300 font-semibold">Base ERC-721</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300 font-semibold">Highlight Official Drop</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Live Vector Clock</span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.hangulClock.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.hangulClock.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-amber-200/95 italic leading-relaxed">
+                    {t.artworks.hangulClock.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.hangulClock.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.hangulClock.detail1}</div>
+                    <div className="truncate">{t.artworks.hangulClock.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={HANGUL_CLOCK_HIGHLIGHT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} className="text-amber-300" />
+                      <span>{t.artworks.hangulClock.mintBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={HANGUL_CLOCK_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs sm:text-sm font-bold transition-colors border border-slate-700 flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.hangulClock.ipfsBtn}</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <button
+                      onClick={() => openLightbox(
+                        'hangulClock',
+                        t.artworks.hangulClock.title,
+                        t.artworks.hangulClock.subtitle,
+                        HANGUL_CLOCK_GIF,
+                        HANGUL_CLOCK_GIF_FALLBACK,
+                        t.artworks.hangulClock.mintBtn,
+                        HANGUL_CLOCK_HIGHLIGHT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-amber-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
 
         {/* Compact External Marketplace Directory for Previous Collections */}
         <div className="rounded-2xl bg-slate-900/50 border border-slate-800/90 divide-y divide-slate-800/80 text-left">
@@ -468,6 +630,158 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 2B. Keepers of the Signal · Don't You Worry, Bitcoin (Music Stage) */}
+      <section id="bitcoin-music" className="max-w-6xl mx-auto px-4 sm:px-6 text-left scroll-mt-24">
+        <div className="rounded-2xl bg-slate-900/75 border border-amber-500/25 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Visual Stage (cover.mp4 + cover.png on IPFS) */}
+            <div className="lg:col-span-5 relative bg-black border-b lg:border-b-0 lg:border-r border-slate-800 aspect-[16/9] lg:aspect-auto min-h-[240px]">
+              <video
+                src={MUSIC_VIDEO_IPFS}
+                poster={MUSIC_COVER_IPFS}
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-full object-cover bg-black"
+              />
+              <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 text-[10px] font-mono">
+                <span className="px-2.5 py-1 rounded bg-black/75 border border-amber-500/40 text-amber-300 font-bold">
+                  CYPHERPUNK CHOIR
+                </span>
+                <span className="px-2.5 py-1 rounded bg-black/75 border border-slate-700 text-slate-200">
+                  3:42
+                </span>
+              </div>
+            </div>
+
+            {/* Suno Audio Embed & Controls */}
+            <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
+                    <Music size={13} />
+                    <span>YESOKLAB SOUND ARCHIVE · SUNO AI</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs">
+                    <a
+                      href={MUSIC_SUNO_SONG}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-bold transition-colors flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <span>{lang === 'ko' ? 'Suno 새 창' : 'Open on Suno'}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={MUSIC_PAGE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold transition-colors flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <span>{lang === 'ko' ? '전용 뮤직 페이지' : 'Dedicated Player'}</span>
+                      <ArrowUpRight size={11} />
+                    </a>
+                  </div>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  {lang === 'ko'
+                    ? "신호의 수호자들 · Don't You Worry, Bitcoin"
+                    : "Keepers of the Signal · Don't You Worry, Bitcoin"}
+                </h2>
+                <p className="text-xs text-slate-400">
+                  {lang === 'ko'
+                    ? '비트코인 걱정 말아요, 양자내성 괜찮아요 · SHA-256 · Lattice · Hash-based Signatures'
+                    : 'Quantum-Resistant Bitcoin Anthem · SHA-256 · Lattice · Hash-based Signatures'}
+                </p>
+              </div>
+
+              {/* Direct Suno Audio Player Embed */}
+              <div className="rounded-xl overflow-hidden border border-slate-800 bg-[#0b0e14]">
+                <iframe
+                  src={MUSIC_SUNO_EMBED}
+                  title="Keepers of the Signal — Don't You Worry, Bitcoin"
+                  className="w-full h-[152px] border-0 block"
+                  allow="autoplay; encrypted-media"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Footer Row: Cover IPFS + Lyrics Toggle */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={MUSIC_COVER_IPFS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-md font-mono text-[11px] flex items-center gap-1"
+                  >
+                    <span>Cover Art (IPFS)</span>
+                    <ExternalLink size={10} />
+                  </a>
+                  <a
+                    href={MUSIC_VIDEO_IPFS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-md font-mono text-[11px] flex items-center gap-1"
+                  >
+                    <span>Loop Video (MP4)</span>
+                    <ExternalLink size={10} />
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsLyricsOpen((prev) => !prev)}
+                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 rounded-lg font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>{isLyricsOpen ? (lang === 'ko' ? '가사 닫기' : 'Hide Lyrics') : (lang === 'ko' ? '한/영 가사 보기' : 'Bilingual Lyrics (EN/KO)')}</span>
+                  <ChevronDown size={13} className={`transition-transform duration-200 ${isLyricsOpen ? 'rotate-180' : ''}`} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Collapsible Bilingual Lyrics Drawer */}
+          {isLyricsOpen && (
+            <div className="border-t border-slate-800 bg-slate-950/75 px-5 sm:px-8 py-5 max-h-80 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+              <div className="space-y-3">
+                <p className="font-mono text-amber-300 font-bold">[Verse 1 · Solo]</p>
+                <p className="text-slate-200">
+                  When the red lines fill the night / 붉은 차트가 밤을 덮고<br />
+                  And the rumors start to climb / 소문은 파도처럼 밀려와도<br />
+                  SHA-256 still keeps / SHA-256, 블록의 지문은<br />
+                  A fingerprint of every time / 모든 순간의 흔적을 간직해요
+                </p>
+                <p className="font-mono text-amber-300 font-bold pt-1">[Chorus · Full Choir]</p>
+                <p className="text-slate-200">
+                  Don&apos;t you worry, Bitcoin / 비트코인 걱정 말아요<br />
+                  We will mend it, hand in hand / 우리가 손을 맞잡고 고쳐 갈게요<br />
+                  When the quantum morning comes / 양자의 새벽이 찾아온대도<br />
+                  We&apos;ll build a stronger place to stand / 더 단단한 터전을 세울 거예요<br />
+                  Block by block and heart to heart · We&apos;ll keep the signal alive
+                </p>
+              </div>
+              <div className="space-y-3">
+                <p className="font-mono text-amber-300 font-bold">[Verse 2 · Lattice &amp; Hashes]</p>
+                <p className="text-slate-200">
+                  The elliptic curve we sign with / 오늘 우리가 서명하는 타원곡선 암호도<br />
+                  Will need a successor someday / 언젠가는 뒤를 이을 새 암호가 필요하겠죠<br />
+                  Through the lattice, through the hashes / 격자암호와 해시서명의 길을 따라<br />
+                  We will test and find the way / 두드리고 시험하며 해답을 찾을 거예요
+                </p>
+                <p className="font-mono text-amber-300 font-bold pt-1">[Final Chorus · Key Change]</p>
+                <p className="text-slate-200">
+                  No one king and no one door / 단 한 명의 왕도, 하나의 문지기도 없이<br />
+                  We are the keepers, you and I / 깨어 있는 우리가 지키니까요<br />
+                  Till the quantum-resistant morning · Together we will stand
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -565,6 +879,30 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                 </span>
               </a>
             ))}
+          </div>
+          {/* Special Feature & Direct Author/Editorial Contacts */}
+          <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <a
+              href={PARAGRAPH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-cyan-300 transition-colors flex items-center gap-1.5 font-medium"
+            >
+              <span className="font-mono text-amber-300">Special:</span>
+              <span>YesOkLab Archive 10 Years Before Bitcoin</span>
+              <ArrowUpRight size={12} />
+            </a>
+            <div className="flex flex-wrap items-center gap-3 text-slate-400 font-mono text-[11px]">
+              <a href="mailto:yesoklab@gmail.com" className="hover:text-cyan-300 transition-colors flex items-center gap-1">
+                <Mail size={11} className="text-cyan-400" />
+                <span>yesoklab@gmail.com</span>
+              </a>
+              <span aria-hidden="true" className="text-slate-700">·</span>
+              <a href="mailto:wakk5252@gmail.com" className="hover:text-amber-300 transition-colors flex items-center gap-1">
+                <Mail size={11} className="text-amber-400" />
+                <span>wakk5252@gmail.com</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -892,8 +1230,12 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     <span>https://www.wristory.co.kr</span>
                   </div>
                   <a href="mailto:yesoklab@gmail.com" className="flex items-center gap-2 text-slate-300 hover:text-cyan-300 font-mono">
-                    <Mail size={14} className="text-amber-400" />
+                    <Mail size={14} className="text-cyan-400" />
                     <span>yesoklab@gmail.com</span>
+                  </a>
+                  <a href="mailto:wakk5252@gmail.com" className="flex items-center gap-2 text-slate-300 hover:text-amber-300 font-mono">
+                    <Mail size={14} className="text-amber-400" />
+                    <span>wakk5252@gmail.com</span>
                   </a>
                 </div>
                 <div className="space-y-2 pt-3 border-t border-slate-800">
