@@ -24,6 +24,7 @@ export interface CollectionItem {
   openseaUrl?: string;
   zoraUrl?: string;
   objktUrl?: string;
+  nearUrl?: string;
   charityUrl?: string;
   isMasterpiece: boolean;
   desc: string;
@@ -37,6 +38,41 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
   const t = translations[lang] || translations.en;
 
   const curatedMasterpieces: CollectionItem[] = [
+    {
+      id: 'ai-agent-3d-security',
+      name: t.artworks.aiSecurity.title,
+      chain: 'DUAL',
+      price: 'Objkt (#16) · NEAR (wristory.near)',
+      count: 'Tezos FA2 × NEAR Protocol',
+      editionBadge: lang === 'ko' ? '최신 민팅 · Tezos #16 × NEAR' : 'Latest Mint · Tezos #16 × NEAR',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16',
+      ctaLabel: t.artworks.aiSecurity.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16',
+      nearUrl: 'https://nearblocks.io/address/wristory.near',
+      isMasterpiece: true,
+      desc: t.artworks.aiSecurity.desc
+    },
+    {
+      id: 'hangul-clock-1446',
+      name: t.artworks.hangulClock.title,
+      chain: 'BASE',
+      price: 'Highlight · Base ERC-721',
+      count: 'Base L2',
+      editionBadge: lang === 'ko' ? '신규 민팅 · Highlight Live Clock' : 'New Mint · Highlight Live Clock',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq',
+      fitContain: true,
+      url: 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374',
+      ctaLabel: t.artworks.hangulClock.mintBtn,
+      highlightUrl: 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374',
+      isMasterpiece: true,
+      desc: t.artworks.hangulClock.desc
+    },
     {
       id: 'echoes-of-harbin-ahn',
       name: lang === 'ko' ? '하얼빈의 메아리: 안중근 의사 (1909.10.26) — 1-Bit 픽셀아트' : 'Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art',
@@ -160,12 +196,12 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
           {lang === 'ko' ? 'WRISTORY 공식 듀얼 큐레이션' : 'WRISTORY Curated Dual Showcase'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (5대 대표작)' : 'WRISTORY On-Chain Archive (5 Curated Works)'}
+          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (7대 대표작)' : 'WRISTORY On-Chain Archive (7 Curated Works)'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? '최신작 「안중근 의사 1-Bit 픽셀아트」부터 「조국아 울지 마라」, 「훈민정음 SOUND ALIGNMENT v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 공식 마켓플레이스로 연결됩니다.'
-            : 'Direct on-chain marketplace archive: Echoes of Harbin (Ahn Jung-geun), Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? '최신작 「AI Agent 3D Security #1 (Objkt·NEAR)」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
+            : 'Featured works across Base, Tezos & NEAR: AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
         </p>
       </div>
 
@@ -258,7 +294,17 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
               </a>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                {item.id === 'echoes-of-harbin-ahn' && item.objktUrl ? (
+                {item.nearUrl ? (
+                  <a 
+                    href={item.nearUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-emerald-500/30"
+                  >
+                    <span>NEAR (wristory.near)</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : item.id === 'echoes-of-harbin-ahn' && item.objktUrl ? (
                   <a 
                     href={item.objktUrl}
                     target="_blank"
