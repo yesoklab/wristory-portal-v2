@@ -100,6 +100,29 @@ export interface TranslationDictionary {
       objktBtn: string;
       ipfsBtn: string;
     };
+    aiSecurity: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      nearBtn: string;
+      ipfsBtn: string;
+    };
+    hangulClock: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      mintBtn: string;
+      ipfsBtn: string;
+    };
   };
   modal: {
     hdView: string;
@@ -145,14 +168,14 @@ export const translations: Record<Lang, TranslationDictionary> = {
       swapUniswap: 'Uniswap v4 풀 확인'
     },
     metrics: {
-      chains: '듀얼 메인넷',
-      chainsVal: 'Base L2 × Tezos',
+      chains: '멀티체인 생태계',
+      chainsVal: 'Base · Tezos · NEAR',
       masterpieces: '아카이브 작품',
-      masterpiecesVal: '5대 헤리티지',
+      masterpiecesVal: '7대 헤리티지',
       curation: '아키텍처',
       curationVal: 'Pure On-Chain Code',
-      storage: '연재 채널',
-      storageVal: 'Paragraph · Blog · X'
+      storage: '연재 · 뮤직',
+      storageVal: 'Paragraph · Suno'
     },
     dualSection: {
       badge: 'LATEST ON-CHAIN MINT',
@@ -223,6 +246,29 @@ export const translations: Record<Lang, TranslationDictionary> = {
         detail2: '플랫폼: Tezos 메인넷 OBJKT 공식 컬렉션 영구 등재',
         objktBtn: 'OBJKT 대표 컬렉션 감상',
         ipfsBtn: 'IPFS 원본 보기'
+      },
+      aiSecurity: {
+        title: 'WRISTORY AI Agent 3D Security Architecture #1',
+        subtitle: 'SOVEREIGN INTENT — User-Owned AI Security Pipeline · Tezos × NEAR',
+        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (wristory.near)',
+        quote: '"Intent Flow: ① Scoped Access Key → ② Hardware TEE Enclave → ③ Decentralized MPC Chain Signatures → ④ Cross-Chain Execution without ever exposing master keys."',
+        desc: '자율 AI 에이전트가 소유자의 마스터 개인키를 노출하지 않고 멀티체인 상에서 안전하게 실행되는 암호학적 Zero-Trust 보안 파이프라인을 인터랙티브 WebGL 3D 공간 조형물로 구현했습니다. Tezos Objkt(#16)와 NEAR 프로토콜 콘솔(wristory.near)에 동시 민팅되었습니다.',
+        detail1: '파이프라인: 0·Intent Vault → ① Session Key → ② TEE Vault → ③ MPC Sign → ④ Multi-Chain',
+        detail2: '체인: Tezos Objkt #16 (45 Eds) × NEAR Protocol (wristory.near)',
+        objktBtn: 'Tezos Objkt (#16)',
+        nearBtn: 'NEAR Explorer (wristory.near)',
+        ipfsBtn: 'GIF IPFS 원본'
+      },
+      hangulClock: {
+        title: 'HANGUL CLOCK (1446)',
+        subtitle: '1446 훈민정음 라이브 제너러티브 타임피스 · Base L2 Highlight',
+        chainBadge: 'Base ERC-721 • Highlight Official Mint',
+        quote: '"Hunminjeongeum: the correct sounds for the instruction of the people. This is Hangul time." — SINGULARITY: HUNMINJEONGEUM 7/7',
+        desc: '1446년에 창제된 훈민정음 문자로 현재 시각을 실시간 기록하는 라이브 온체인 시계입니다. 0부터 9까지의 십진 숫자를 한글 음절(공·일·이·삼·사·오·육·칠·팔·구)에 대응시켜 시·분·초를 6개의 살아 움직이는 한글 음절 블록으로 그려냅니다.',
+        detail1: '구성: 공(0) ~ 구(9) 실시간 6음절 타임피스 · Live Vector Glyphs',
+        detail2: '체인: Base L2 (Highlight: 0x187c7915c4868d8ccaa5dd776f621952bd9f38b9)',
+        mintBtn: 'Highlight에서 민팅하기',
+        ipfsBtn: 'GIF IPFS 원본'
       }
     },
     modal: {
@@ -267,14 +313,14 @@ export const translations: Record<Lang, TranslationDictionary> = {
       swapUniswap: 'Uniswap v4 Pool'
     },
     metrics: {
-      chains: 'Dual Mainnets',
-      chainsVal: 'Base L2 × Tezos',
+      chains: 'Multi-Chain',
+      chainsVal: 'Base · Tezos · NEAR',
       masterpieces: 'Archived Works',
-      masterpiecesVal: '5 Heritage Works',
+      masterpiecesVal: '7 Heritage Works',
       curation: 'Architecture',
       curationVal: 'Pure On-Chain Code',
-      storage: 'Publication',
-      storageVal: 'Paragraph · Blog · X'
+      storage: 'Archive & Audio',
+      storageVal: 'Paragraph · Suno'
     },
     dualSection: {
       badge: 'LATEST ON-CHAIN MINT',
@@ -345,6 +391,29 @@ export const translations: Record<Lang, TranslationDictionary> = {
         detail2: 'Platform: OBJKT Official Collection on Tezos Mainnet',
         objktBtn: 'View on OBJKT.com',
         ipfsBtn: 'View IPFS Master'
+      },
+      aiSecurity: {
+        title: 'WRISTORY AI Agent 3D Security Architecture #1',
+        subtitle: 'SOVEREIGN INTENT — User-Owned AI 3D Security Pipeline · Tezos × NEAR',
+        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (wristory.near)',
+        quote: '"Intent Flow: ① Scoped Access Key → ② Hardware TEE Enclave → ③ Decentralized MPC Chain Signatures → ④ Cross-Chain Execution without ever exposing master keys."',
+        desc: 'SOVEREIGN INTENT translates the zero-trust cryptographic execution pipeline of NEAR User-Owned AI into a self-contained interactive 3D WebGL spatial sculpture. Minted across Tezos Objkt (#16) and NEAR Protocol console (wristory.near).',
+        detail1: 'Pipeline: 0·Intent Vault → ① Session Key → ② TEE Vault → ③ MPC Sign → ④ Multi-Chain',
+        detail2: 'Chains: Tezos Objkt #16 (45 Eds) × NEAR Protocol (wristory.near)',
+        objktBtn: 'Tezos Objkt (#16)',
+        nearBtn: 'NEAR Explorer (wristory.near)',
+        ipfsBtn: 'GIF IPFS Master'
+      },
+      hangulClock: {
+        title: 'HANGUL CLOCK (1446)',
+        subtitle: '1446 Hunminjeongeum Live Generative Timepiece · Base L2 Highlight',
+        chainBadge: 'Base ERC-721 • Highlight Official Mint',
+        quote: '"Hunminjeongeum: the correct sounds for the instruction of the people. This is Hangul time." — SINGULARITY: HUNMINJEONGEUM 7/7',
+        desc: 'A live on-chain timepiece that writes the present in the Korean script designed in 1446. Each decimal digit (0–9) maps to one Hangul syllable (공·일·이·삼·사·오·육·칠·팔·구), rendering hour, minute, and second as six live syllable blocks.',
+        detail1: 'Spec: 공(0)–구(9) Six-Syllable Live Timepiece · Procedural Vector Glyphs',
+        detail2: 'Chain: Base L2 Highlight (0x187c7915c4868d8ccaa5dd776f621952bd9f38b9)',
+        mintBtn: 'Mint on Highlight',
+        ipfsBtn: 'GIF IPFS Master'
       }
     },
     modal: {
