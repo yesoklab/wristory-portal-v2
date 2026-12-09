@@ -20,7 +20,7 @@
 | **GitHub Repository** | [https://github.com/yesoklab/wristory-portal-v2](https://github.com/yesoklab/wristory-portal-v2) |
 | **Founder & Director** | Kim Kyung-koo (Gyeonggu Kim / YesOkLab) |
 | **LinkedIn (Verified)** | [https://www.linkedin.com/in/yesoklab](https://www.linkedin.com/in/yesoklab) |
-| **Official Contact Email** | `yesoklab@gmail.com` |
+| **Official Contact Emails** | `yesoklab@gmail.com` · `wakk5252@gmail.com` |
 | **Paragraph (Primary Archive)** | [@wristory-portal-v2](https://paragraph.com/@wristory-portal-v2) |
 | **X (Twitter) & Naver Blog** | [@wakk5252 (X)](https://x.com/wakk5252) · [Naver Blog](https://blog.naver.com/yesoklab) |
 
@@ -44,26 +44,38 @@
 
 ---
 
-## 🎨 Curated Dual-Chain Cultural Works
+## 🎨 Curated Multi-Chain Cultural Works & Sound Archive
 
-1. **Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art (Base ERC-721 & Tezos FA2)**
+1. **WRISTORY AI Agent 3D Security Architecture #1 — Tezos FA2 × NEAR Protocol**
+   - *SOVEREIGN INTENT*: Interactive 3D WebGL cryptographic execution pipeline (`0·Intent → Session Key → TEE Enclave → MPC Chain Signatures → Multi-Chain`) minted on Tezos Objkt (`#16`, 45 Eds) and NEAR (`wristory.near`).
+   - [Objkt (#16)](https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16) · [NEAR (`wristory.near`)](https://nearblocks.io/address/wristory.near) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm)
+
+2. **HANGUL CLOCK (1446) — Base L2 (Highlight)**
+   - Live on-chain timepiece mapping decimal time digits `0–9` to Hangul syllables (`공·일·이·삼·사·오·육·칠·팔·구`) in procedural vector glyphs.
+   - [Highlight Mint](https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq)
+
+3. **Keepers of the Signal · Don't You Worry, Bitcoin (비트코인 걱정 말아요) — Cypherpunk Choir**
+   - Suno AI original anthem & synchronized looping visual archive ([Dedicated Player](https://www.wristory.co.kr/music/index.html) · [Suno Track](https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf)).
+   - [Loop MP4 IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiej2vvan5n2upjb5hsxkahq5vwggvdua6aydgejanz2hzsowyh7ai) · [Cover PNG IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiboz4utjxmfxg6kod3brkehm7o4fvfh6v3fsieh2kodgxngmzxzaq)
+
+4. **Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art (Base ERC-721 & Tezos FA2)**
    - 100% pure on-chain 1-bit dithered generative artwork honoring General Ahn Jung-geun (240×320 Base64 bitmap, 64-frame seamless loop, zero external dependencies).
    - [OpenSea (Base #1)](https://opensea.io/item/base/0x7fd83bf061878f7c8c1b07dbae14ce639f3dce43/1) · [Objkt (#46)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/46) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreictf5iv6wmhkd556sbfpqvqa4fipq63zslnok3iylv2ryvuokuvwe)
 
-2. **Do Not Cry, Homeland (조국아 울지 마라) — Base & Tezos Dual Charity Drop**
+5. **Do Not Cry, Homeland (조국아 울지 마라) — Base & Tezos Dual Charity Drop**
    - 3D commemorative stamp generative artwork honoring Primorye independence heroes and Koryo-saram diaspora history.
    - 100% of primary sales and royalties pledged to the [Good Neighbors Koryo-saram Campaign](https://www.goodneighbors.kr/campaign/diaspora24a).
    - [OpenSea (Base)](https://opensea.io/collection/do-not-cry-homeland-2026/overview) · [Objkt (Tezos)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/43)
 
-2. **SOUND ALIGNMENT v2 — Geometry of Hunminjeongeum (훈민정음: 소리의 기하학) — Tezos FA2**
+6. **SOUND ALIGNMENT v2 — Geometry of Hunminjeongeum (훈민정음: 소리의 기하학) — Tezos FA2**
    - Interactive generative archive inspired by the 1446 *Hunminjeongeum Haerye* (14 Editions), reconstructing Hangul's cosmic triad (`·, ㅡ, ㅣ`) and phonetic geometry across three progressive stages.
    - [Objkt (#45)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/45) · [IPFS Master](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiax5f365c2roqeyyvpuxxlt2zjp27e445oldekyte2gy7aec6keau)
 
-3. **When Buckwheat Flowers Bloom (이효석 — 메밀꽃 필 무렵) — Base L2**
+7. **When Buckwheat Flowers Bloom (이효석 — 메밀꽃 필 무렵) — Base L2**
    - On-chain generative interpretation of Lee Hyo-seok's 1936 Korean literary classic.
    - [Highlight Mint](https://highlight.xyz/mint/01a09a4c-618c-77a8-9065-0604b9428efa) · [OpenSea Collection](https://opensea.io/collection/wristory-moonlit-heritage) · [Zora](https://zora.co/@yesoklab)
 
-4. **Bitcoin Pizza Day & Patriotic Legacy — Tezos Archive**
+8. **Bitcoin Pizza Day & Patriotic Legacy — Tezos Archive**
    - Early historical generative collections preserved on Tezos mainnet.
    - [Bitcoin Pizza Day (Objkt)](https://objkt.com/collections/KT1JxExPQijKy3jQdE1pHJXxoeyjHtXB3uxq) · [WRISTORY: Patriotic Legacy (Objkt)](https://objkt.com/collections/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR)
 
@@ -99,4 +111,4 @@ npm run build
 
 ---
 
-*Maintained by YesOkLab (`yesoklab@gmail.com`). Released under the MIT License.*
+*Maintained by YesOkLab (`yesoklab@gmail.com` · `wakk5252@gmail.com`). Released under the MIT License.*
