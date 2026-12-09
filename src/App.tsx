@@ -199,8 +199,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? '하얼빈의 메아리: 안중근 의사 1-Bit 픽셀아트 (OpenSea Base #1 · Objkt #46) × Paragraph 아카이브 연재'
-              : 'Echoes of Harbin: Ahn Jung-geun 1-Bit Pixel Art (OpenSea · Objkt #46) × Paragraph Archive'}
+              ? 'AI Agent 3D Security #1 (Objkt #16 · NEAR) × HANGUL CLOCK 1446 (Highlight) × Don\'t You Worry, Bitcoin'
+              : 'AI Agent 3D Security #1 (Objkt #16 · NEAR) × HANGUL CLOCK 1446 (Highlight) × Don\'t You Worry, Bitcoin'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -503,6 +503,42 @@ const App: React.FC = () => {
 
           {/* Curated Core Official Channels */}
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 text-xs">
+            <a 
+              href="https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>AI Security #1 (Objkt)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://nearblocks.io/address/wristory.near" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>NEAR (wristory.near)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>HANGUL CLOCK (1446)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://www.wristory.co.kr/music/index.html" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '비트코인 걱정 말아요 (Music)' : "Don't You Worry, Bitcoin"}</span>
+              <ExternalLink size={11} />
+            </a>
             <a 
               href="https://opensea.io/item/base/0x7fd83bf061878f7c8c1b07dbae14ce639f3dce43/1" 
               target="_blank" 
