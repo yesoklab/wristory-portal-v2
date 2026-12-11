@@ -50,7 +50,12 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const AI_SEC_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
   const AI_SEC_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
   const AI_SEC_OBJKT = 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16';
-  const AI_SEC_NEAR = 'https://nearblocks.io/address/wristory.near';
+  const AI_SEC_NEAR = 'https://nearblocks.io/nft-tokens/nft2.wristory.near';
+  const AI_SEC_3D_URL = 'https://www.wristory.co.kr/near-security/index.html?token_id=1&hash=0x1443a9f8c2d7e60b112233445566778899aabbccddeeff001122334455667788';
+  const BUSTERS_SWAP_URL = 'https://app.rhea.finance/#near|busters2.wristory.near';
+  const BUSTERS_POOL_URL = 'https://app.rhea.finance/pool/9027';
+  const BUSTERS_TOKEN_EXPLORER = 'https://nearblocks.io/token/busters2.wristory.near';
+  const NEAR_CONTRACTS_REPO = 'https://github.com/yesoklab/wristory-near-contracts';
 
   // Featured New Mint #2: HANGUL CLOCK (1446)
   const HANGUL_CLOCK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
@@ -182,9 +187,21 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
-  const [selectedTokenTab, setSelectedTokenTab] = useState<'WR' | 'BRAHMS'>('WR');
+  const [selectedTokenTab, setSelectedTokenTab] = useState<'WR' | 'BRAHMS' | 'BUSTERS'>('WR');
 
-  const currentTokenConfig = selectedTokenTab === 'WR' ? WR_TOKEN_CONFIG : BRAHMS_TOKEN_CONFIG;
+  const BUSTERS_TOKEN_CONFIG = {
+    address: 'busters2.wristory.near',
+    symbol: 'BUSTERS',
+    image: 'https://raw.githubusercontent.com/yesoklab/wristory-near-contracts/main/busters-ft/busters_v2_logo_512.png',
+    fallbackImage: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm'
+  };
+
+  const currentTokenConfig =
+    selectedTokenTab === 'WR'
+      ? WR_TOKEN_CONFIG
+      : selectedTokenTab === 'BRAHMS'
+        ? BRAHMS_TOKEN_CONFIG
+        : BUSTERS_TOKEN_CONFIG;
 
   const handleCopyContract = () => {
     navigator.clipboard.writeText(currentTokenConfig.address);
@@ -394,7 +411,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
                     <span className="text-amber-300 font-semibold">Tezos Objkt (#16 · 45 Eds)</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-emerald-300 font-semibold">NEAR Protocol (wristory.near)</span>
+                    <span className="text-emerald-300 font-semibold">NEAR NFT (nft2.wristory.near)</span>
                   </div>
 
                   <div>
@@ -451,6 +468,24 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                       className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
                     >
                       <span>{t.artworks.aiSecurity.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={AI_SEC_3D_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-200 rounded-lg font-semibold transition-colors border border-cyan-500/40 flex items-center gap-1.5"
+                    >
+                      <span>Interactive 3D WebGL</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={BUSTERS_SWAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-200 rounded-lg font-semibold transition-colors border border-emerald-500/40 flex items-center gap-1.5"
+                    >
+                      <span>Swap $BUSTERS v2 (RHEA)</span>
                       <ExternalLink size={11} />
                     </a>
                     <button
@@ -922,14 +957,14 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                 <Coins size={15} className="text-cyan-400 shrink-0" />
                 <h3 className="text-sm sm:text-base font-bold text-white">
                   {lang === 'ko'
-                    ? '온체인 토큰 세부 사양 ($WR · $BRAHMS) 및 공식 에셋'
-                    : 'On-Chain Token Specifications ($WR · $BRAHMS) & Brand Assets'}
+                    ? '온체인 토큰 세부 사양 ($WR · $BRAHMS · $BUSTERS v2) 및 공식 에셋'
+                    : 'On-Chain Token Specifications ($WR · $BRAHMS · $BUSTERS v2) & Brand Assets'}
                 </h3>
               </div>
               <p className="text-xs text-slate-400 font-mono">
                 {lang === 'ko'
-                  ? '토큰 컨트랙트, BaseScan 링크, 로고(PNG/SVG) 다운로드 및 불암스BRAHMS 세부 내용이 궁금하신 분은 열어보세요.'
-                  : 'Expand for Base ERC-20 contracts, BaseScan explorer links, PNG/SVG downloads, and BRAHMS tokenomics.'}
+                  ? 'Base ($WR · $BRAHMS) 및 NEAR ($BUSTERS v2) 컨트랙트, 탐색기, 스왑 풀 및 에셋이 궁금하신 분은 열어보세요.'
+                  : 'Expand for Base ERC-20 ($WR · $BRAHMS) & NEAR NEP-141 ($BUSTERS v2) contracts, explorers, RHEA Swap & Pool #9027.'}
               </p>
             </div>
             <span className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
@@ -942,7 +977,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-slate-800 space-y-6">
               {/* Token Switcher Tabs */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800">
                   <button
                     onClick={() => setSelectedTokenTab('WR')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
@@ -963,9 +998,21 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                   >
                     불암스BRAHMS ($BRAHMS)
                   </button>
+                  <button
+                    onClick={() => setSelectedTokenTab('BUSTERS')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      selectedTokenTab === 'BUSTERS'
+                        ? 'bg-emerald-500 text-slate-950'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Cyber Ghostbuster ($BUSTERS v2)
+                  </button>
                 </div>
                 <span className="text-xs font-mono text-slate-400">
-                  Base Mainnet ERC-20 (Chain ID: 8453)
+                  {selectedTokenTab === 'BUSTERS'
+                    ? 'NEAR Protocol NEP-141 / 145 / 148'
+                    : 'Base Mainnet ERC-20 (Chain ID: 8453)'}
                 </span>
               </div>
 
@@ -984,19 +1031,34 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                   />
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                      <span className="text-cyan-300 font-semibold">ERC-20 (${currentTokenConfig.symbol})</span>
+                      <span className={`font-semibold ${selectedTokenTab === 'BUSTERS' ? 'text-emerald-300' : 'text-cyan-300'}`}>
+                        {selectedTokenTab === 'BUSTERS' ? 'NEP-141 ($BUSTERS v2)' : `ERC-20 ($${currentTokenConfig.symbol})`}
+                      </span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">Decimals: 18</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">
-                        {selectedTokenTab === 'WR' ? 'Max Supply: 51,169,148' : 'Max Supply: 193,906,150'}
+                        {selectedTokenTab === 'WR'
+                          ? 'Max Supply: 51,169,148'
+                          : selectedTokenTab === 'BRAHMS'
+                            ? 'Max Supply: 193,906,150'
+                            : 'Supply: 999,999,000 (1,000 Audit Burn)'}
                       </span>
                     </div>
                     <h4 className="text-base sm:text-lg font-bold text-white">
                       {selectedTokenTab === 'WR'
                         ? (lang === 'ko' ? 'WRISTORY ($WR) 공식 토큰' : 'Official WRISTORY ($WR) Token')
-                        : (lang === 'ko' ? '불암스BRAHMS ($BRAHMS) 문화 헌정 토큰' : 'BRAHMS ($BRAHMS) Cultural Tribute Token')}
+                        : selectedTokenTab === 'BRAHMS'
+                          ? (lang === 'ko' ? '불암스BRAHMS ($BRAHMS) 문화 헌정 토큰' : 'BRAHMS ($BRAHMS) Cultural Tribute Token')
+                          : (lang === 'ko' ? 'Cyber Ghostbuster ($BUSTERS v2) 보안 유틸리티 토큰' : 'Cyber Ghostbuster ($BUSTERS v2)')}
                     </h4>
+                    {selectedTokenTab === 'BUSTERS' && (
+                      <p className="text-xs text-emerald-300/90">
+                        {lang === 'ko'
+                          ? 'Tier 3 보안 스테이킹 및 AI 에이전트 바운티 풀 지원 · 1,000 BUSTERS 감사 소각 완료'
+                          : 'Tier 3 Security Staking & AI Bounty Pool · 1,000 BUSTERS Audit Burn Completed'}
+                      </p>
+                    )}
                     <div className="flex flex-wrap items-center gap-2">
                       <code className="text-xs font-mono text-[#00ffcc] bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 select-all break-all">
                         {currentTokenConfig.address}
@@ -1013,62 +1075,129 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <a
-                    href={`https://basescan.org/token/${currentTokenConfig.address}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
-                  >
-                    <ExternalLink size={13} />
-                    <span>BaseScan Explorer</span>
-                  </a>
-                  {selectedTokenTab === 'WR' && (
-                    <a
-                      href={UNISWAP_SWAP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
-                    >
-                      <Coins size={13} />
-                      <span>Uniswap v4</span>
-                    </a>
+                  {selectedTokenTab === 'BUSTERS' ? (
+                    <>
+                      <a
+                        href={BUSTERS_TOKEN_EXPLORER}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <ExternalLink size={13} />
+                        <span>NearBlocks</span>
+                      </a>
+                      <a
+                        href={BUSTERS_SWAP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <Coins size={13} />
+                        <span>RHEA Swap</span>
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href={`https://basescan.org/token/${currentTokenConfig.address}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <ExternalLink size={13} />
+                        <span>BaseScan Explorer</span>
+                      </a>
+                      {selectedTokenTab === 'WR' && (
+                        <a
+                          href={UNISWAP_SWAP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
+                        >
+                          <Coins size={13} />
+                          <span>Uniswap v4</span>
+                        </a>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
 
-              {/* Asset Downloads Row (Inside Drawer Only) */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs">
-                <div className="flex items-center gap-2 text-slate-400">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>
-                    {lang === 'ko'
-                      ? 'BaseScan 검증용 공식 로고 및 SVG 에셋'
-                      : 'Official PNG (256x256) and BaseScan SVG (32x32) assets'}
-                  </span>
+              {/* Asset Downloads / NEAR Pool & Contracts Row (Inside Drawer Only) */}
+              {selectedTokenTab === 'BUSTERS' ? (
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs">
+                  <div className="flex items-center gap-2 text-slate-400">
+                    <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                    <span>
+                      {lang === 'ko'
+                        ? 'NEAR NEP-141/145/148 유동성 풀 및 검증 컨트랙트'
+                        : 'NEAR NEP-141/145/148 liquidity pool & audited smart contracts'}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={BUSTERS_POOL_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 rounded-lg font-semibold flex items-center gap-1.5"
+                    >
+                      <span>Pool #9027</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={NEAR_CONTRACTS_REPO}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5"
+                    >
+                      <span>GitHub Contracts</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={BUSTERS_TOKEN_CONFIG.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5"
+                    >
+                      <span>Logo 512 PNG</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => forceDownloadFile(
-                      selectedTokenTab === 'WR' ? '/assets/tokens/wr_logo_256.png' : '/assets/tokens/brahms_logo_256.png',
-                      `${selectedTokenTab.toLowerCase()}_logo_256.png`
-                    )}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Download size={12} className="text-amber-400" />
-                    <span>{selectedTokenTab} 256 PNG</span>
-                  </button>
-                  <button
-                    onClick={() => forceDownloadFile(
-                      selectedTokenTab === 'WR' ? '/assets/tokens/wr_icon_32.svg' : '/assets/tokens/brahms_icon_32.svg',
-                      `${selectedTokenTab.toLowerCase()}_icon_32.svg`
-                    )}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Download size={12} className="text-cyan-400" />
-                    <span>{selectedTokenTab} 32 SVG</span>
-                  </button>
+              ) : (
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs">
+                  <div className="flex items-center gap-2 text-slate-400">
+                    <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                    <span>
+                      {lang === 'ko'
+                        ? 'BaseScan 검증용 공식 로고 및 SVG 에셋'
+                        : 'Official PNG (256x256) and BaseScan SVG (32x32) assets'}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => forceDownloadFile(
+                        selectedTokenTab === 'WR' ? '/assets/tokens/wr_logo_256.png' : '/assets/tokens/brahms_logo_256.png',
+                        `${selectedTokenTab.toLowerCase()}_logo_256.png`
+                      )}
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download size={12} className="text-amber-400" />
+                      <span>{selectedTokenTab} 256 PNG</span>
+                    </button>
+                    <button
+                      onClick={() => forceDownloadFile(
+                        selectedTokenTab === 'WR' ? '/assets/tokens/wr_icon_32.svg' : '/assets/tokens/brahms_icon_32.svg',
+                        `${selectedTokenTab.toLowerCase()}_icon_32.svg`
+                      )}
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg font-semibold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download size={12} className="text-cyan-400" />
+                      <span>{selectedTokenTab} 32 SVG</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* BRAHMS Cultural Tribute & Tokenomics Reference (Inside Drawer Only) */}
               <div className="pt-4 border-t border-slate-800/80 space-y-4">
