@@ -8,13 +8,14 @@ import { translations, Lang } from '../lib/translations';
 export interface CollectionItem {
   id: string;
   name: string;
-  chain: 'BASE' | 'TEZOS' | 'DUAL';
+  chain: 'BASE' | 'TEZOS' | 'DUAL' | 'NEAR';
   price: string;
   count: string;
   editionBadge: string;
   image: string;
   fallbackImage: string;
   ipfsUrl: string;
+  liveUrl?: string;
   mediaType?: 'image' | 'video';
   fitContain?: boolean;
   poster?: string;
@@ -39,15 +40,34 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
 
   const curatedMasterpieces: CollectionItem[] = [
     {
+      id: 'bitcoin-sacred-geometry-secp256k1',
+      name: t.artworks.secp256k1.title,
+      chain: 'NEAR',
+      price: 'NEAR nft2.wristory.near #2 · 1/1',
+      count: 'NEAR NEP-171 / 177 / 199',
+      editionBadge: lang === 'ko' ? '최신 민팅 · NEAR #2 (secp256k1)' : 'Latest Mint · NEAR #2 (secp256k1)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4',
+      liveUrl: 'https://ipfs.filebase.io/ipfs/bafkreic5o7psk7ctfp5conusxz7biz6zjzyrpv4umll2jbqpkbk5rho4um?token_id=2&hash=0x7b9e4a1f2c8d3065aa11bb22cc33dd44ee55ff6677889900aabbccddeeff1443',
+      fitContain: true,
+      url: 'https://ipfs.filebase.io/ipfs/bafkreic5o7psk7ctfp5conusxz7biz6zjzyrpv4umll2jbqpkbk5rho4um?token_id=2&hash=0x7b9e4a1f2c8d3065aa11bb22cc33dd44ee55ff6677889900aabbccddeeff1443',
+      ctaLabel: t.artworks.secp256k1.liveBtn,
+      nearUrl: 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3',
+      isMasterpiece: true,
+      desc: t.artworks.secp256k1.desc
+    },
+    {
       id: 'ai-agent-3d-security',
       name: t.artworks.aiSecurity.title,
       chain: 'DUAL',
       price: 'Objkt (#16) · NEAR (nft2.wristory.near)',
       count: 'Tezos FA2 × NEAR Protocol',
-      editionBadge: lang === 'ko' ? '최신 민팅 · Tezos #16 × NEAR' : 'Latest Mint · Tezos #16 × NEAR',
+      editionBadge: lang === 'ko' ? 'Tezos #16 × NEAR #1 (3D WebGL)' : 'Tezos #16 × NEAR #1 (3D WebGL)',
       image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
       fallbackImage: 'https://ipfs.io/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
       ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm',
+      liveUrl: 'https://www.wristory.co.kr/near-security/index.html?token_id=1&hash=0x1443a9f8c2d7e60b112233445566778899aabbccddeeff001122334455667788',
       fitContain: true,
       url: 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16',
       ctaLabel: t.artworks.aiSecurity.objktBtn,
@@ -196,22 +216,24 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
           {lang === 'ko' ? 'WRISTORY 공식 듀얼 큐레이션' : 'WRISTORY Curated Dual Showcase'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (7대 대표작)' : 'WRISTORY On-Chain Archive (7 Curated Works)'}
+          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (8대 대표작)' : 'WRISTORY On-Chain Archive (8 Curated Works)'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? '최신작 「AI Agent 3D Security #1 (Objkt·NEAR)」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
-            : 'Featured works across Base, Tezos & NEAR: AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? '최신작 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1 (Objkt·NEAR)」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
+            : 'Featured works across NEAR, Base & Tezos: Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
         </p>
       </div>
 
-      {/* Masterpieces Showcase: Latest Featured + 2x2 Archive Grid */}
+      {/* Masterpieces Showcase: Latest Featured + Archive Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto text-left">
         {curatedMasterpieces.map((item, idx) => (
           <div 
             key={item.id}
             className={`${idx === 0 ? 'md:col-span-2' : ''} rounded-2xl bg-slate-900/90 border p-6 flex flex-col justify-between transition-colors ${
-              item.chain === 'DUAL'
+              item.chain === 'NEAR'
+                ? 'border-cyan-500/45 hover:border-cyan-400/80'
+                : item.chain === 'DUAL'
                 ? 'border-amber-500/35 hover:border-amber-400/70'
                 : item.chain === 'BASE' 
                 ? 'border-emerald-500/35 hover:border-emerald-400/70' 
@@ -246,7 +268,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                   />
                 )}
                 <span className={`absolute top-3 left-3 px-3 py-1 text-white text-[10px] font-black uppercase rounded-full shadow ${
-                  item.chain === 'DUAL' ? 'bg-rose-600' : item.chain === 'BASE' ? 'bg-emerald-600' : 'bg-amber-600'
+                  item.chain === 'NEAR' ? 'bg-cyan-600' : item.chain === 'DUAL' ? 'bg-rose-600' : item.chain === 'BASE' ? 'bg-emerald-600' : 'bg-amber-600'
                 }`}>
                   {item.editionBadge}
                 </span>
@@ -259,7 +281,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
               {/* Text */}
               <div className="space-y-2">
                 <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
-                  {item.chain === 'DUAL' ? 'BASE × TEZOS DUAL CHAIN' : item.chain === 'BASE' ? 'BASE MAINNET' : 'TEZOS MAINNET'}
+                  {item.chain === 'NEAR' ? 'NEAR PROTOCOL MAINNET' : item.chain === 'DUAL' ? 'BASE × TEZOS × NEAR DUAL CHAIN' : item.chain === 'BASE' ? 'BASE MAINNET' : 'TEZOS MAINNET'}
                 </span>
                 <h2 className="text-xl font-black text-white italic tracking-tight">{item.name}</h2>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.desc}</p>
@@ -273,7 +295,9 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-full py-3 text-white rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 shadow-lg active:scale-95 ${
-                  item.chain === 'DUAL'
+                  item.chain === 'NEAR'
+                    ? 'bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500'
+                    : item.chain === 'DUAL'
                     ? 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500'
                     : item.chain === 'BASE' 
                     ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500' 
@@ -301,7 +325,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                     rel="noopener noreferrer"
                     className="py-2.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-emerald-500/30"
                   >
-                    <span>NEAR (nft2.wristory.near)</span>
+                    <span>{item.id === 'bitcoin-sacred-geometry-secp256k1' ? 'NEAR Explorer TX' : 'NEAR (nft2.wristory.near)'}</span>
                     <ExternalLink size={11} />
                   </a>
                 ) : item.id === 'echoes-of-harbin-ahn' && item.objktUrl ? (
@@ -428,7 +452,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                 )
               ) : viewLiveInteractive ? (
                 <iframe 
-                  src={selectedArtwork.ipfsUrl} 
+                  src={selectedArtwork.liveUrl || selectedArtwork.ipfsUrl} 
                   title={selectedArtwork.name}
                   className="w-[85vw] max-w-[800px] h-[70vh] max-h-[600px] border border-white/20 rounded-xl bg-black shadow-2xl"
                   sandbox="allow-scripts allow-same-origin"
