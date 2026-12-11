@@ -30,6 +30,7 @@ import {
   BRAHMS_TOKEN_CONFIG
 } from '../lib/metamask';
 import { forceDownloadFile } from '../lib/download';
+import { NearNftExhibitionSection } from '../components/NearNftExhibitionSection';
 
 interface LandingPageViewProps {
   lang: Lang;
@@ -57,7 +58,14 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const BUSTERS_TOKEN_EXPLORER = 'https://nearblocks.io/token/busters2.wristory.near';
   const NEAR_CONTRACTS_REPO = 'https://github.com/yesoklab/wristory-near-contracts';
 
-  // Featured New Mint #2: HANGUL CLOCK (1446)
+  // Featured New Mint #2 (NEAR #2): Bitcoin's Sacred Geometry — secp256k1 #2
+  const SECP256K1_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4';
+  const SECP256K1_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4';
+  const SECP256K1_LIVE_URL = 'https://ipfs.filebase.io/ipfs/bafkreic5o7psk7ctfp5conusxz7biz6zjzyrpv4umll2jbqpkbk5rho4um?token_id=2&hash=0x7b9e4a1f2c8d3065aa11bb22cc33dd44ee55ff6677889900aabbccddeeff1443';
+  const SECP256K1_ZIP_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy';
+  const SECP256K1_EXPLORER = 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3';
+
+  // Featured New Mint #3: HANGUL CLOCK (1446)
   const HANGUL_CLOCK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
   const HANGUL_CLOCK_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
   const HANGUL_CLOCK_HIGHLIGHT = 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374';
@@ -183,7 +191,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [copiedContract, setCopiedContract] = useState<boolean>(false);
 
   // Spotlight Switcher & Collapsed-by-Default Disclosures
-  const [selectedMintTab, setSelectedMintTab] = useState<'AI_SECURITY' | 'HANGUL_CLOCK'>('AI_SECURITY');
+  const [selectedMintTab, setSelectedMintTab] = useState<'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('SECP256K1');
   const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
@@ -334,7 +342,18 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
-            <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('SECP256K1')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'SECP256K1'
+                    ? 'bg-cyan-500 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                01 · secp256k1 #2 (NEAR)
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedMintTab('AI_SECURITY')}
@@ -344,7 +363,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                01 · AI Security #1
+                02 · AI Security #1
               </button>
               <button
                 type="button"
@@ -355,7 +374,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                02 · HANGUL CLOCK (1446)
+                03 · HANGUL CLOCK (1446)
               </button>
             </div>
             <button
@@ -363,14 +382,143 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ml-1"
             >
               <Layers size={13} />
-              <span>{lang === 'ko' ? '전체 아카이브 (7작품)' : 'Full Archive (7 Works)'}</span>
+              <span>{lang === 'ko' ? '전체 아카이브 (8작품)' : 'Full Archive (8 Works)'}</span>
               <ArrowUpRight size={13} />
             </button>
           </div>
         </div>
 
         {/* Focused Showcase: Selected New Mint */}
-        {selectedMintTab === 'AI_SECURITY' ? (
+        {selectedMintTab === 'SECP256K1' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'secp256k1',
+                    t.artworks.secp256k1.title,
+                    t.artworks.secp256k1.subtitle,
+                    SECP256K1_GIF,
+                    SECP256K1_GIF_FALLBACK,
+                    t.artworks.secp256k1.liveBtn,
+                    SECP256K1_LIVE_URL
+                  )}
+                  className="relative aspect-[16/9] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={SECP256K1_GIF}
+                    alt={t.artworks.secp256k1.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = SECP256K1_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-cyan-300">SECP256K1 · y² = x³ + 7 · Q = 12P</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-amber-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-cyan-300 font-semibold">NEAR Protocol · Token #2</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">nft2.wristory.near (1 / 1)</span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.secp256k1.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.secp256k1.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
+                    {t.artworks.secp256k1.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.secp256k1.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.secp256k1.detail1}</div>
+                    <div className="truncate">{t.artworks.secp256k1.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={SECP256K1_LIVE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.secp256k1.liveBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={SECP256K1_EXPLORER}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.secp256k1.explorerBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={SECP256K1_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.secp256k1.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={SECP256K1_ZIP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.secp256k1.zipBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'secp256k1',
+                        t.artworks.secp256k1.title,
+                        t.artworks.secp256k1.subtitle,
+                        SECP256K1_GIF,
+                        SECP256K1_GIF_FALLBACK,
+                        t.artworks.secp256k1.liveBtn,
+                        SECP256K1_LIVE_URL
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-amber-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'AI_SECURITY' ? (
           <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between gap-3">
@@ -622,6 +770,9 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             </div>
           </article>
         )}
+
+        {/* NEAR Protocol Interactive NFT Exhibition (Token #2 secp256k1 & Token #1 AI Security) */}
+        <NearNftExhibitionSection lang={lang} />
 
         {/* Compact External Marketplace Directory for Previous Collections */}
         <div className="rounded-2xl bg-slate-900/50 border border-slate-800/90 divide-y divide-slate-800/80 text-left">
