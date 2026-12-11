@@ -199,8 +199,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? 'AI Agent 3D Security #1 (Objkt #16 · NEAR) × HANGUL CLOCK 1446 (Highlight) × Don\'t You Worry, Bitcoin'
-              : 'AI Agent 3D Security #1 (Objkt #16 · NEAR) × HANGUL CLOCK 1446 (Highlight) × Don\'t You Worry, Bitcoin'}
+              ? 'secp256k1 #2 (NEAR) × AI Agent 3D Security #1 (Objkt · NEAR) × HANGUL CLOCK 1446'
+              : 'secp256k1 #2 (NEAR) × AI Agent 3D Security #1 (Objkt · NEAR) × HANGUL CLOCK 1446'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -510,6 +510,15 @@ const App: React.FC = () => {
               className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
             >
               <span>AI Security #1 (Objkt)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/35 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>secp256k1 #2 (NEAR)</span>
               <ExternalLink size={11} />
             </a>
             <a 
