@@ -250,13 +250,13 @@ export const translations: Record<Lang, TranslationDictionary> = {
       aiSecurity: {
         title: 'WRISTORY AI Agent 3D Security Architecture #1',
         subtitle: 'SOVEREIGN INTENT — User-Owned AI Security Pipeline · Tezos × NEAR',
-        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (wristory.near)',
+        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (nft2.wristory.near)',
         quote: '"Intent Flow: ① Scoped Access Key → ② Hardware TEE Enclave → ③ Decentralized MPC Chain Signatures → ④ Cross-Chain Execution without ever exposing master keys."',
-        desc: '자율 AI 에이전트가 소유자의 마스터 개인키를 노출하지 않고 멀티체인 상에서 안전하게 실행되는 암호학적 Zero-Trust 보안 파이프라인을 인터랙티브 WebGL 3D 공간 조형물로 구현했습니다. Tezos Objkt(#16)와 NEAR 프로토콜 콘솔(wristory.near)에 동시 민팅되었습니다.',
+        desc: '자율 AI 에이전트가 소유자의 마스터 개인키를 노출하지 않고 멀티체인 상에서 안전하게 실행되는 암호학적 Zero-Trust 보안 파이프라인을 인터랙티브 WebGL 3D 공간 조형물로 구현했습니다. Tezos Objkt(#16)와 NEAR 프로토콜 콘솔(nft2.wristory.near)에 동시 민팅되었습니다.',
         detail1: '파이프라인: 0·Intent Vault → ① Session Key → ② TEE Vault → ③ MPC Sign → ④ Multi-Chain',
-        detail2: '체인: Tezos Objkt #16 (45 Eds) × NEAR Protocol (wristory.near)',
+        detail2: '체인: Tezos Objkt #16 (45 Eds) × NEAR NFT (nft2.wristory.near)',
         objktBtn: 'Tezos Objkt (#16)',
-        nearBtn: 'NEAR Explorer (wristory.near)',
+        nearBtn: 'NEAR NFT (nft2.wristory.near)',
         ipfsBtn: 'GIF IPFS 원본'
       },
       hangulClock: {
@@ -395,13 +395,13 @@ export const translations: Record<Lang, TranslationDictionary> = {
       aiSecurity: {
         title: 'WRISTORY AI Agent 3D Security Architecture #1',
         subtitle: 'SOVEREIGN INTENT — User-Owned AI 3D Security Pipeline · Tezos × NEAR',
-        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (wristory.near)',
+        chainBadge: 'Tezos Objkt (#16 · 45 Eds) × NEAR Protocol (nft2.wristory.near)',
         quote: '"Intent Flow: ① Scoped Access Key → ② Hardware TEE Enclave → ③ Decentralized MPC Chain Signatures → ④ Cross-Chain Execution without ever exposing master keys."',
-        desc: 'SOVEREIGN INTENT translates the zero-trust cryptographic execution pipeline of NEAR User-Owned AI into a self-contained interactive 3D WebGL spatial sculpture. Minted across Tezos Objkt (#16) and NEAR Protocol console (wristory.near).',
+        desc: 'SOVEREIGN INTENT translates the zero-trust cryptographic execution pipeline of NEAR User-Owned AI into a self-contained interactive 3D WebGL spatial sculpture. Minted across Tezos Objkt (#16) and NEAR Protocol (nft2.wristory.near).',
         detail1: 'Pipeline: 0·Intent Vault → ① Session Key → ② TEE Vault → ③ MPC Sign → ④ Multi-Chain',
-        detail2: 'Chains: Tezos Objkt #16 (45 Eds) × NEAR Protocol (wristory.near)',
+        detail2: 'Chains: Tezos Objkt #16 (45 Eds) × NEAR NFT (nft2.wristory.near)',
         objktBtn: 'Tezos Objkt (#16)',
-        nearBtn: 'NEAR Explorer (wristory.near)',
+        nearBtn: 'NEAR NFT (nft2.wristory.near)',
         ipfsBtn: 'GIF IPFS Master'
       },
       hangulClock: {
