@@ -123,6 +123,19 @@ export interface TranslationDictionary {
       mintBtn: string;
       ipfsBtn: string;
     };
+    secp256k1: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      liveBtn: string;
+      explorerBtn: string;
+      zipBtn: string;
+      ipfsBtn: string;
+    };
   };
   modal: {
     hdView: string;
@@ -171,7 +184,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: '멀티체인 생태계',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: '아카이브 작품',
-      masterpiecesVal: '7대 헤리티지',
+      masterpiecesVal: '8대 헤리티지',
       curation: '아키텍처',
       curationVal: 'Pure On-Chain Code',
       storage: '연재 · 뮤직',
@@ -269,6 +282,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         detail2: '체인: Base L2 (Highlight: 0x187c7915c4868d8ccaa5dd776f621952bd9f38b9)',
         mintBtn: 'Highlight에서 민팅하기',
         ipfsBtn: 'GIF IPFS 원본'
+      },
+      secp256k1: {
+        title: "Bitcoin's Sacred Geometry — secp256k1 #2",
+        subtitle: '비트코인의 신성 기하학 — 타원곡선 y² = x³ + 7 · NEAR Protocol (nft2.wristory.near #2)',
+        chainBadge: 'NEAR Mainnet · NEP-171 / 177 / 199 (1 / 1 Sovereign Mint)',
+        quote: '"y² = x³ + 7 — From a single generator point P, twelve scalar additions trace Q = 12P across Bitcoin’s elliptic manifold."',
+        desc: '비트코인과 현대 암호경제학의 핵심인 secp256k1 타원곡선(y² = x³ + 7)을 연속 세제곱근 매개변수화와 실시간 스칼라 점 덧셈(Q = 12P) 궤적으로 구현한 인터랙티브 HTML5 Canvas 2D 제너러티브 NFT입니다. NEAR 메인넷 컨트랙트 nft2.wristory.near 토큰 #2로 1/1 발행되었습니다.',
+        detail1: '알고리즘: secp256k1 Elliptic Curve · Point Addition (Q = 12P) · HiDPI Canvas 2D',
+        detail2: '민팅: NEAR Mainnet nft2.wristory.near Token #2 (5% Perpetual NEP-199)',
+        liveBtn: '라이브 인터랙티브 실행',
+        explorerBtn: 'NEAR 트랜잭션 확인',
+        zipBtn: 'IPFS 아카이브 ZIP',
+        ipfsBtn: 'GIF IPFS 원본'
       }
     },
     modal: {
@@ -316,7 +342,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: 'Multi-Chain',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: 'Archived Works',
-      masterpiecesVal: '7 Heritage Works',
+      masterpiecesVal: '8 Heritage Works',
       curation: 'Architecture',
       curationVal: 'Pure On-Chain Code',
       storage: 'Archive & Audio',
@@ -413,6 +439,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         detail1: 'Spec: 공(0)–구(9) Six-Syllable Live Timepiece · Procedural Vector Glyphs',
         detail2: 'Chain: Base L2 Highlight (0x187c7915c4868d8ccaa5dd776f621952bd9f38b9)',
         mintBtn: 'Mint on Highlight',
+        ipfsBtn: 'GIF IPFS Master'
+      },
+      secp256k1: {
+        title: "Bitcoin's Sacred Geometry — secp256k1 #2",
+        subtitle: 'Elliptic Curve y² = x³ + 7 · Real-Time Scalar Point Addition (Q = 12P) · NEAR',
+        chainBadge: 'NEAR Mainnet · nft2.wristory.near Token #2 (NEP-171/177/199)',
+        quote: '"y² = x³ + 7 — Tracing Bitcoin’s cryptographic manifold through continuous parameterization and scalar addition Q = 12P."',
+        desc: 'Interactive Canvas 2D generative artwork projecting Bitcoin’s secp256k1 elliptic curve (y² = x³ + 7) with continuous cube-root parameterization and real-time scalar point addition (Q = 12P). Minted 1/1 on NEAR Protocol (nft2.wristory.near #2).',
+        detail1: 'Spec: y² = x³ + 7 (secp256k1) · Point Addition Q = 12P · HiDPI Canvas 2D',
+        detail2: 'Mint: NEAR Mainnet nft2.wristory.near #2 · 5% Perpetual Royalty (NEP-199)',
+        liveBtn: 'Launch Live Code',
+        explorerBtn: 'Explorer TX',
+        zipBtn: 'IPFS Archive ZIP',
         ipfsBtn: 'GIF IPFS Master'
       }
     },
