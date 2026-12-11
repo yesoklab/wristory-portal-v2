@@ -8,7 +8,7 @@
 > **"History lives forever on-chain — bridging Tezos cultural heritage to Base Mainnet."**  
 > **"역사는 온체인 위에서 영원히 살아 숨 쉽니다 — 테조스에서 베이스 메인넷으로 이어지는 디지털 헤리티지."**
 
-**WRISTORY (`$WR`)** is a dual-chain digital cultural heritage portal and Web3 art archive operated by **YesOkLab**, connecting over a year of verified on-chain legacy on **Tezos Mainnet** (1,060+ holders) with scalable **Base Mainnet (Ethereum L2)** ERC-20 liquidity, 1:1 holder migration, and public-good generative art collections.
+**WRISTORY (`$WR`)** is a multi-chain digital cultural heritage portal and Web3 art archive operated by **YesOkLab**, bridging over a year of verified on-chain legacy on **Tezos Mainnet** (1,060+ holders) with **Base Mainnet (Ethereum L2)** (`$WR`, `$BRAHMS`), **NEAR Protocol** (`nft2.wristory.near`, `$BUSTERS v2` via `busters2.wristory.near` & RHEA Finance Pool `#9027`), 1:1 holder migration, and public-good generative art collections.
 
 ---
 
@@ -42,13 +42,19 @@
 - **Standard:** ERC-20 (`18 Decimals`) · **Max Supply:** `193,906,150 BRAHMS`
 - **Base Contract:** [`0xE790C3D5e3381926c66416638Fd3e955e748Bb89`](https://basescan.org/token/0xE790C3D5e3381926c66416638Fd3e955e748Bb89)
 
+### 3. Cyber Ghostbuster (`$BUSTERS v2`) — Security & Bounty Utility Token (NEAR Protocol)
+- **Purpose:** Powers Tier 3 security staking, AI agent bounty pools, and NEAR ecosystem incentives alongside `nft2.wristory.near`.
+- **Standard:** `NEP-141 / NEP-145 / NEP-148` (`18 Decimals`) · **Circulating Supply:** `999,999,000 BUSTERS` (`1,000 BUSTERS` audit burn completed)
+- **NEAR Contract:** [`busters2.wristory.near`](https://nearblocks.io/token/busters2.wristory.near) · [Smart Contracts Repo](https://github.com/yesoklab/wristory-near-contracts)
+- **DEX Liquidity:** [Swap on RHEA Finance](https://app.rhea.finance/#near|busters2.wristory.near) · [RHEA Pool #9027](https://app.rhea.finance/pool/9027)
+
 ---
 
 ## 🎨 Curated Multi-Chain Cultural Works & Sound Archive
 
 1. **WRISTORY AI Agent 3D Security Architecture #1 — Tezos FA2 × NEAR Protocol**
-   - *SOVEREIGN INTENT*: Interactive 3D WebGL cryptographic execution pipeline (`0·Intent → Session Key → TEE Enclave → MPC Chain Signatures → Multi-Chain`) minted on Tezos Objkt (`#16`, 45 Eds) and NEAR (`wristory.near`).
-   - [Objkt (#16)](https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16) · [NEAR (`wristory.near`)](https://nearblocks.io/address/wristory.near) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm)
+   - *SOVEREIGN INTENT*: Interactive 3D WebGL cryptographic execution pipeline (`0·Intent → Session Key → TEE Enclave → MPC Chain Signatures → Multi-Chain`) minted on Tezos Objkt (`#16`, 45 Eds) and NEAR (`nft2.wristory.near`).
+   - [Interactive 3D WebGL](https://www.wristory.co.kr/near-security/index.html?token_id=1&hash=0x1443a9f8c2d7e60b112233445566778899aabbccddeeff001122334455667788) · [Objkt (#16)](https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16) · [NEAR NFT (`nft2.wristory.near`)](https://nearblocks.io/nft-tokens/nft2.wristory.near) · [Swap `$BUSTERS v2` (RHEA)](https://app.rhea.finance/#near|busters2.wristory.near) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm)
 
 2. **HANGUL CLOCK (1446) — Base L2 (Highlight)**
    - Live on-chain timepiece mapping decimal time digits `0–9` to Hangul syllables (`공·일·이·삼·사·오·육·칠·팔·구`) in procedural vector glyphs.
@@ -83,11 +89,12 @@
 
 ## 🇰🇷 한국어 요약 (Korean Summary)
 
-**WRISTORY (`$WR`)** 는 테조스(Tezos) 메인넷에서 1년 이상 1,060명 이상의 홀더와 함께 구축해 온 디지털 문화유산 아카이브를 **Base 메인넷(Ethereum L2)** 생태계로 확장하는 **듀얼 체인 Web3 포털**입니다.
+**WRISTORY (`$WR`)** 는 테조스(Tezos) 메인넷 아카이브를 기반으로 **Base 메인넷(Ethereum L2)** 및 **NEAR 프로토콜(`nft2.wristory.near` · `busters2.wristory.near`)** 까지 확장하는 **멀티체인 Web3 포털**입니다.
 
 - **1:1 마이그레이션 브릿지:** 기존 Tezos `$WR` 홀더를 위한 1:1 Base ERC-20 전환 포털 및 온체인 검증 환경 제공
-- **공익·문화 헤리티지 아카이빙:** 고려인 동포 지원 공익 NFT *「조국아 울지 마라」*(수익·로열티 100% 굿네이버스 기증), 이효석 *「메밀꽃 필 무렵」*, *「비트코인 피자 데이」* 등 온체인 영구 보존
-- **유동성 및 검증 자산:** Uniswap v4 (ETH/WR) 유동성 풀 운영, GeckoTerminal 실시간 차트 연동, BaseScan 규격 공식 로고 자산(`/public/assets/tokens/`) 포함
+- **NEAR AI 보안 & 유틸리티 확장:** *AI Agent 3D Security Architecture #1* (`nft2.wristory.near`) 및 Cyber Ghostbuster `$BUSTERS v2` (`busters2.wristory.near` · RHEA Pool `#9027`, Tier 3 보안 스테이킹·바운티 풀) 구축
+- **공익·문화 헤리티지 아카이빙:** *HANGUL CLOCK (1446)*, *안중근 의사 1-Bit 픽셀아트*, 고려인 동포 지원 공익 NFT *「조국아 울지 마라」*(수익 100% 굿네이버스 기증), *「메밀꽃 필 무렵」*, *「비트코인 피자 데이」* 영구 보존
+- **유동성 및 검증 자산:** Uniswap v4 (`ETH/WR`), RHEA Finance Pool `#9027` (`NEAR/BUSTERS v2`), GeckoTerminal 실시간 차트 및 공식 로고 에셋 포함
 
 ---
 
