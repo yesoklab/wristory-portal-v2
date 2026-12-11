@@ -52,36 +52,40 @@
 
 ## 🎨 Curated Multi-Chain Cultural Works & Sound Archive
 
-1. **WRISTORY AI Agent 3D Security Architecture #1 — Tezos FA2 × NEAR Protocol**
+1. **Bitcoin's Sacred Geometry — secp256k1 #2 — NEAR Protocol (`nft2.wristory.near` Token #2)**
+   - 1 / 1 Sovereign Mint (`NEP-171 / 177 / 199`, `5%` perpetual royalty): Interactive Canvas 2D artwork projecting Bitcoin's `secp256k1` elliptic curve (`y² = x³ + 7`) with continuous cube-root parameterization and real-time scalar point addition (`Q = 12P`).
+   - [Launch Live Code (IPFS)](https://ipfs.filebase.io/ipfs/bafkreic5o7psk7ctfp5conusxz7biz6zjzyrpv4umll2jbqpkbk5rho4um?token_id=2&hash=0x7b9e4a1f2c8d3065aa11bb22cc33dd44ee55ff6677889900aabbccddeeff1443) · [NEAR Explorer TX](https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4) · [Archive ZIP](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy)
+
+2. **WRISTORY AI Agent 3D Security Architecture #1 — Tezos FA2 × NEAR Protocol**
    - *SOVEREIGN INTENT*: Interactive 3D WebGL cryptographic execution pipeline (`0·Intent → Session Key → TEE Enclave → MPC Chain Signatures → Multi-Chain`) minted on Tezos Objkt (`#16`, 45 Eds) and NEAR (`nft2.wristory.near`).
    - [Interactive 3D WebGL](https://www.wristory.co.kr/near-security/index.html?token_id=1&hash=0x1443a9f8c2d7e60b112233445566778899aabbccddeeff001122334455667788) · [Objkt (#16)](https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16) · [NEAR NFT (`nft2.wristory.near`)](https://nearblocks.io/nft-tokens/nft2.wristory.near) · [Swap `$BUSTERS v2` (RHEA)](https://app.rhea.finance/#near|busters2.wristory.near) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm)
 
-2. **HANGUL CLOCK (1446) — Base L2 (Highlight)**
+3. **HANGUL CLOCK (1446) — Base L2 (Highlight)**
    - Live on-chain timepiece mapping decimal time digits `0–9` to Hangul syllables (`공·일·이·삼·사·오·육·칠·팔·구`) in procedural vector glyphs.
    - [Highlight Mint](https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq)
 
-3. **Keepers of the Signal · Don't You Worry, Bitcoin (비트코인 걱정 말아요) — Cypherpunk Choir**
+4. **Keepers of the Signal · Don't You Worry, Bitcoin (비트코인 걱정 말아요) — Cypherpunk Choir**
    - Suno AI original anthem & synchronized looping visual archive ([Dedicated Player](https://www.wristory.co.kr/music/index.html) · [Suno Track](https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf)).
    - [Loop MP4 IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiej2vvan5n2upjb5hsxkahq5vwggvdua6aydgejanz2hzsowyh7ai) · [Cover PNG IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiboz4utjxmfxg6kod3brkehm7o4fvfh6v3fsieh2kodgxngmzxzaq)
 
-4. **Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art (Base ERC-721 & Tezos FA2)**
+5. **Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art (Base ERC-721 & Tezos FA2)**
    - 100% pure on-chain 1-bit dithered generative artwork honoring General Ahn Jung-geun (240×320 Base64 bitmap, 64-frame seamless loop, zero external dependencies).
    - [OpenSea (Base #1)](https://opensea.io/item/base/0x7fd83bf061878f7c8c1b07dbae14ce639f3dce43/1) · [Objkt (#46)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/46) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreictf5iv6wmhkd556sbfpqvqa4fipq63zslnok3iylv2ryvuokuvwe)
 
-5. **Do Not Cry, Homeland (조국아 울지 마라) — Base & Tezos Dual Charity Drop**
+6. **Do Not Cry, Homeland (조국아 울지 마라) — Base & Tezos Dual Charity Drop**
    - 3D commemorative stamp generative artwork honoring Primorye independence heroes and Koryo-saram diaspora history.
    - 100% of primary sales and royalties pledged to the [Good Neighbors Koryo-saram Campaign](https://www.goodneighbors.kr/campaign/diaspora24a).
    - [OpenSea (Base)](https://opensea.io/collection/do-not-cry-homeland-2026/overview) · [Objkt (Tezos)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/43)
 
-6. **SOUND ALIGNMENT v2 — Geometry of Hunminjeongeum (훈민정음: 소리의 기하학) — Tezos FA2**
+7. **SOUND ALIGNMENT v2 — Geometry of Hunminjeongeum (훈민정음: 소리의 기하학) — Tezos FA2**
    - Interactive generative archive inspired by the 1446 *Hunminjeongeum Haerye* (14 Editions), reconstructing Hangul's cosmic triad (`·, ㅡ, ㅣ`) and phonetic geometry across three progressive stages.
    - [Objkt (#45)](https://objkt.com/tokens/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR/45) · [IPFS Master](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiax5f365c2roqeyyvpuxxlt2zjp27e445oldekyte2gy7aec6keau)
 
-7. **When Buckwheat Flowers Bloom (이효석 — 메밀꽃 필 무렵) — Base L2**
+8. **When Buckwheat Flowers Bloom (이효석 — 메밀꽃 필 무렵) — Base L2**
    - On-chain generative interpretation of Lee Hyo-seok's 1936 Korean literary classic.
    - [Highlight Mint](https://highlight.xyz/mint/01a09a4c-618c-77a8-9065-0604b9428efa) · [OpenSea Collection](https://opensea.io/collection/wristory-moonlit-heritage) · [Zora](https://zora.co/@yesoklab)
 
-8. **Bitcoin Pizza Day & Patriotic Legacy — Tezos Archive**
+9. **Bitcoin Pizza Day & Patriotic Legacy — Tezos Archive**
    - Early historical generative collections preserved on Tezos mainnet.
    - [Bitcoin Pizza Day (Objkt)](https://objkt.com/collections/KT1JxExPQijKy3jQdE1pHJXxoeyjHtXB3uxq) · [WRISTORY: Patriotic Legacy (Objkt)](https://objkt.com/collections/KT1BaZFPGsSfqe1wiz6MUKHKzWdZ3A7emLXR)
 
@@ -92,7 +96,7 @@
 **WRISTORY (`$WR`)** 는 테조스(Tezos) 메인넷 아카이브를 기반으로 **Base 메인넷(Ethereum L2)** 및 **NEAR 프로토콜(`nft2.wristory.near` · `busters2.wristory.near`)** 까지 확장하는 **멀티체인 Web3 포털**입니다.
 
 - **1:1 마이그레이션 브릿지:** 기존 Tezos `$WR` 홀더를 위한 1:1 Base ERC-20 전환 포털 및 온체인 검증 환경 제공
-- **NEAR AI 보안 & 유틸리티 확장:** *AI Agent 3D Security Architecture #1* (`nft2.wristory.near`) 및 Cyber Ghostbuster `$BUSTERS v2` (`busters2.wristory.near` · RHEA Pool `#9027`, Tier 3 보안 스테이킹·바운티 풀) 구축
+- **NEAR AI 보안 & 인터랙티브 NFT 확장:** *Bitcoin's Sacred Geometry — secp256k1 #2* (`nft2.wristory.near` #2), *AI Agent 3D Security Architecture #1* (`nft2.wristory.near` #1) 및 Cyber Ghostbuster `$BUSTERS v2` (`busters2.wristory.near` · RHEA Pool `#9027`, Tier 3 보안 스테이킹·바운티 풀) 구축
 - **공익·문화 헤리티지 아카이빙:** *HANGUL CLOCK (1446)*, *안중근 의사 1-Bit 픽셀아트*, 고려인 동포 지원 공익 NFT *「조국아 울지 마라」*(수익 100% 굿네이버스 기증), *「메밀꽃 필 무렵」*, *「비트코인 피자 데이」* 영구 보존
 - **유동성 및 검증 자산:** Uniswap v4 (`ETH/WR`), RHEA Finance Pool `#9027` (`NEAR/BUSTERS v2`), GeckoTerminal 실시간 차트 및 공식 로고 에셋 포함
 
@@ -108,14 +112,3 @@
 ```bash
 npm install
 npm run dev
-```
-Open `http://localhost:3000` in your browser.
-
-### Production Build
-```bash
-npm run build
-```
-
----
-
-*Maintained by YesOkLab (`yesoklab@gmail.com` · `wakk5252@gmail.com`). Released under the MIT License.*
