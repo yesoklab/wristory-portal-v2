@@ -513,12 +513,21 @@ const App: React.FC = () => {
               <ExternalLink size={11} />
             </a>
             <a 
-              href="https://nearblocks.io/address/wristory.near" 
+              href="https://nearblocks.io/nft-tokens/nft2.wristory.near" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700/60 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
             >
-              <span>NEAR (wristory.near)</span>
+              <span>NEAR NFT (nft2.wristory.near)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://app.rhea.finance/#near|busters2.wristory.near" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>$BUSTERS v2 (RHEA)</span>
               <ExternalLink size={11} />
             </a>
             <a 
