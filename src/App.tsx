@@ -199,8 +199,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? 'secp256k1 #2 (NEAR) × AI Agent 3D Security #1 (Objkt · NEAR) × HANGUL CLOCK 1446'
-              : 'secp256k1 #2 (NEAR) × AI Agent 3D Security #1 (Objkt · NEAR) × HANGUL CLOCK 1446'}
+              ? '세종대왕 나전칠기 어진 (SOVREIGN 영구 전시 1/1) × secp256k1 #2 (NEAR) × AI Agent 3D Security #1'
+              : 'King Sejong in Najeon Lacquer (SOVREIGN 1/1) × secp256k1 #2 (NEAR) × AI Agent 3D Security #1'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -503,6 +503,24 @@ const App: React.FC = () => {
 
           {/* Curated Core Official Channels */}
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 text-xs">
+            <a 
+              href="https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '세종대왕 나전칠기 (SOVREIGN 1/1)' : 'King Sejong Najeon (SOVREIGN 1/1)'}</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://objkt.com/galleries/sovreign" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-200 border border-amber-500/30 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>SOVREIGN Gallery</span>
+              <ExternalLink size={11} />
+            </a>
             <a 
               href="https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16" 
               target="_blank" 
