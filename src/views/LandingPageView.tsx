@@ -65,6 +65,13 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const SECP256K1_ZIP_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy';
   const SECP256K1_EXPLORER = 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3';
 
+  // Featured New Mint #1 (Tezos SOVREIGN Gallery Permanent Exhibition): Portrait of King Sejong in Najeon Lacquer
+  const SEJONG_NAJEON_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
+  const SEJONG_NAJEON_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
+  const SEJONG_NAJEON_OBJKT = 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293';
+  const SEJONG_NAJEON_GALLERY = 'https://objkt.com/galleries/sovreign';
+  const SEJONG_NAJEON_EXHIBITION = 'https://objkt.com/exhibitions/permanent-collection-31549765';
+
   // Featured New Mint #3: HANGUL CLOCK (1446)
   const HANGUL_CLOCK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
   const HANGUL_CLOCK_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
@@ -191,7 +198,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [copiedContract, setCopiedContract] = useState<boolean>(false);
 
   // Spotlight Switcher & Collapsed-by-Default Disclosures
-  const [selectedMintTab, setSelectedMintTab] = useState<'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('SECP256K1');
+  const [selectedMintTab, setSelectedMintTab] = useState<'SEJONG_NAJEON' | 'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('SEJONG_NAJEON');
   const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
@@ -345,6 +352,17 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
               <button
                 type="button"
+                onClick={() => setSelectedMintTab('SEJONG_NAJEON')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'SEJONG_NAJEON'
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                01 · King Sejong (SOVREIGN)
+              </button>
+              <button
+                type="button"
                 onClick={() => setSelectedMintTab('SECP256K1')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   selectedMintTab === 'SECP256K1'
@@ -352,7 +370,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                01 · secp256k1 #2 (NEAR)
+                02 · secp256k1 #2 (NEAR)
               </button>
               <button
                 type="button"
@@ -363,18 +381,18 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                02 · AI Security #1
+                03 · AI Security #1
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedMintTab('HANGUL_CLOCK')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   selectedMintTab === 'HANGUL_CLOCK'
-                    ? 'bg-amber-600 text-white'
+                    ? 'bg-emerald-600 text-white'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                03 · HANGUL CLOCK (1446)
+                04 · HANGUL CLOCK (1446)
               </button>
             </div>
             <button
@@ -382,14 +400,143 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ml-1"
             >
               <Layers size={13} />
-              <span>{lang === 'ko' ? '전체 아카이브 (8작품)' : 'Full Archive (8 Works)'}</span>
+              <span>{lang === 'ko' ? '전체 아카이브 (9작품)' : 'Full Archive (9 Works)'}</span>
               <ArrowUpRight size={13} />
             </button>
           </div>
         </div>
 
         {/* Focused Showcase: Selected New Mint */}
-        {selectedMintTab === 'SECP256K1' ? (
+        {selectedMintTab === 'SEJONG_NAJEON' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-amber-500/35 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'sejongNajeon',
+                    t.artworks.sejongNajeon.title,
+                    t.artworks.sejongNajeon.subtitle,
+                    SEJONG_NAJEON_GIF,
+                    SEJONG_NAJEON_GIF_FALLBACK,
+                    t.artworks.sejongNajeon.objktBtn,
+                    SEJONG_NAJEON_OBJKT
+                  )}
+                  className="relative aspect-[16/11] w-full rounded-xl bg-black overflow-hidden border border-amber-500/30 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={SEJONG_NAJEON_GIF}
+                    alt={t.artworks.sejongNajeon.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = SEJONG_NAJEON_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-amber-300">SOVREIGN PERMANENT · NAJEON CHILGI · 1446</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-amber-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-amber-300 font-semibold">SOVREIGN GALLERY · PERMANENT EXHIBITION</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">Tezos FA2 #293 (1 / 1)</span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.sejongNajeon.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.sejongNajeon.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-amber-500/25 p-4 rounded-xl text-xs sm:text-sm text-amber-200/95 italic leading-relaxed">
+                    {t.artworks.sejongNajeon.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.sejongNajeon.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.sejongNajeon.detail1}</div>
+                    <div className="truncate">{t.artworks.sejongNajeon.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={SEJONG_NAJEON_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.sejongNajeon.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={SEJONG_NAJEON_GALLERY}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.sejongNajeon.galleryBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={SEJONG_NAJEON_EXHIBITION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-amber-950/60 hover:bg-amber-900/70 text-amber-200 rounded-lg font-semibold transition-colors border border-amber-500/40 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.sejongNajeon.exhibitionBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={SEJONG_NAJEON_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.sejongNajeon.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'sejongNajeon',
+                        t.artworks.sejongNajeon.title,
+                        t.artworks.sejongNajeon.subtitle,
+                        SEJONG_NAJEON_GIF,
+                        SEJONG_NAJEON_GIF_FALLBACK,
+                        t.artworks.sejongNajeon.objktBtn,
+                        SEJONG_NAJEON_OBJKT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-amber-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'SECP256K1' ? (
           <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between gap-3">
