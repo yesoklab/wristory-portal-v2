@@ -26,6 +26,7 @@ export interface CollectionItem {
   zoraUrl?: string;
   objktUrl?: string;
   nearUrl?: string;
+  galleryUrl?: string;
   charityUrl?: string;
   isMasterpiece: boolean;
   desc: string;
@@ -39,6 +40,24 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
   const t = translations[lang] || translations.en;
 
   const curatedMasterpieces: CollectionItem[] = [
+    {
+      id: 'portrait-of-king-sejong-najeon',
+      name: t.artworks.sejongNajeon.title,
+      chain: 'TEZOS',
+      price: 'SOVREIGN Permanent · 1/1',
+      count: 'Tezos FA2 · #293',
+      editionBadge: lang === 'ko' ? '영구 전시 초청 · SOVREIGN GALLERY (1/1)' : 'Permanent Exhibition · SOVREIGN GALLERY (1/1)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293',
+      ctaLabel: t.artworks.sejongNajeon.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293',
+      galleryUrl: 'https://objkt.com/galleries/sovreign',
+      isMasterpiece: true,
+      desc: t.artworks.sejongNajeon.desc
+    },
     {
       id: 'bitcoin-sacred-geometry-secp256k1',
       name: t.artworks.secp256k1.title,
@@ -216,12 +235,12 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
           {lang === 'ko' ? 'WRISTORY 공식 듀얼 큐레이션' : 'WRISTORY Curated Dual Showcase'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (8대 대표작)' : 'WRISTORY On-Chain Archive (8 Curated Works)'}
+          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (9대 대표작)' : 'WRISTORY On-Chain Archive (9 Curated Works)'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? '최신작 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1 (Objkt·NEAR)」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
-            : 'Featured works across NEAR, Base & Tezos: Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? 'SOVREIGN 영구 전시 초청작 「세종대왕 나전칠기 어진(1/1)」과 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
+            : 'Featured works across Tezos, NEAR & Base: Portrait of King Sejong in Najeon Lacquer (SOVREIGN 1/1), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
         </p>
       </div>
 
@@ -318,7 +337,17 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
               </a>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                {item.nearUrl ? (
+                {item.galleryUrl ? (
+                  <a 
+                    href={item.galleryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-amber-500/30"
+                  >
+                    <span>SOVREIGN Gallery</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : item.nearUrl ? (
                   <a 
                     href={item.nearUrl}
                     target="_blank"
