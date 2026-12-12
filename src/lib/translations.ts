@@ -136,6 +136,19 @@ export interface TranslationDictionary {
       zipBtn: string;
       ipfsBtn: string;
     };
+    sejongNajeon: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      galleryBtn: string;
+      exhibitionBtn: string;
+      ipfsBtn: string;
+    };
   };
   modal: {
     hdView: string;
@@ -184,7 +197,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: '멀티체인 생태계',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: '아카이브 작품',
-      masterpiecesVal: '8대 헤리티지',
+      masterpiecesVal: '9대 헤리티지',
       curation: '아키텍처',
       curationVal: 'Pure On-Chain Code',
       storage: '연재 · 뮤직',
@@ -295,6 +308,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         explorerBtn: 'NEAR 트랜잭션 확인',
         zipBtn: 'IPFS 아카이브 ZIP',
         ipfsBtn: 'GIF IPFS 원본'
+      },
+      sejongNajeon: {
+        title: '세종대왕 나전칠기 어진 (Portrait of King Sejong in Najeon Lacquer)',
+        subtitle: 'SOVREIGN GALLERY 영구 전시(Permanent Exhibition) 초청작 · Tezos FA2 (1/1)',
+        chainBadge: 'Tezos FA2 · SOVREIGN Gallery Permanent Collection (#293 · 1/1)',
+        quote: '"검은 옻칠 바탕 위에 수천 개의 자개 조각을 하나하나 상감하고, 빛의 각도에 따라 에메랄드·로열 바이올렛·진주·금빛으로 일렁이는 세종대왕 어진과 1446년 훈민정음 해례본."',
+        desc: '한국 전통 나전칠기 공예의 언어로 세종대왕 어진을 재해석한 디지털 헤리티지 아트워크입니다. 붉은 곤룡포와 진주빛 용보, 어좌가 각기 다른 자개 질감으로 놓이고 금선·청동선 윤곽이 어우러지며, 마우스 움직임과 느린 빛의 흐름에 따라 자개 빛깔이 살아 숨 쉽니다. 하단에는 발음기관을 본뜬 오음 기본자(ㄱ·ㄴ·ㅁ·ㅅ·ㅇ)와 천·지·인 삼재(·, ㅡ, ㅣ)를 통해 1446년 훈민정음 해례본의 창제 원리를 함께 기리며, 외부 라이브러리나 네트워크 요청 없는 단일 HTML 파일로 영구 보존됩니다.',
+        detail1: '구성: 단일 HTML 자립 코드 (Zero Network / Zero External Libraries) · 나전 광학 셰이더',
+        detail2: '전시: SOVREIGN GALLERY 영구 컬렉션 초청작 (#293 · 1/1 Edition · 10% Royalty)',
+        objktBtn: 'Objkt (#293 · 1/1) 감상',
+        galleryBtn: 'SOVREIGN 갤러리',
+        exhibitionBtn: '영구 전시관',
+        ipfsBtn: 'GIF IPFS 원본'
       }
     },
     modal: {
@@ -342,7 +368,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: 'Multi-Chain',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: 'Archived Works',
-      masterpiecesVal: '8 Heritage Works',
+      masterpiecesVal: '9 Heritage Works',
       curation: 'Architecture',
       curationVal: 'Pure On-Chain Code',
       storage: 'Archive & Audio',
@@ -452,6 +478,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         liveBtn: 'Launch Live Code',
         explorerBtn: 'Explorer TX',
         zipBtn: 'IPFS Archive ZIP',
+        ipfsBtn: 'GIF IPFS Master'
+      },
+      sejongNajeon: {
+        title: 'Portrait of King Sejong in Najeon Lacquer',
+        subtitle: 'SOVREIGN GALLERY Permanent Exhibition · Tezos FA2 1/1 Invited Masterpiece',
+        chainBadge: 'Tezos FA2 · SOVREIGN Gallery Permanent Collection (#293 · 1/1)',
+        quote: '"Thousands of tiny mother-of-pearl shell pieces laid one by one on deep black lacquer—shifting through emerald, royal violet, pearl, and gold."',
+        desc: 'A digital heritage artwork translating the royal portrait of King Sejong the Great into Korea’s traditional najeon chilgi (mother-of-pearl lacquer craft). The red royal robe, pearl-white dragon roundel, and throne are inlaid in distinct materials traced in thin gold and bronze lines, shimmering as light drifts across the surface. Below the portrait, the five basic consonants and three basic vowels honor the 1446 Hunminjeongeum Haerye—built as one self-contained HTML file with zero network requests or external libraries.',
+        detail1: 'Spec: Self-Contained HTML (Zero Network / Zero Libraries) · Najeon Iridescence',
+        detail2: 'Exhibition: SOVREIGN GALLERY Permanent Collection (#293 · 1/1 Edition)',
+        objktBtn: 'View on Objkt (#293 · 1/1)',
+        galleryBtn: 'SOVREIGN Gallery',
+        exhibitionBtn: 'Permanent Exhibition',
         ipfsBtn: 'GIF IPFS Master'
       }
     },
