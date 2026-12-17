@@ -199,8 +199,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? '세종대왕 나전칠기 어진 (SOVREIGN 영구 전시 1/1) × secp256k1 #2 (NEAR) × AI Agent 3D Security #1'
-              : 'King Sejong in Najeon Lacquer (SOVREIGN 1/1) × secp256k1 #2 (NEAR) × AI Agent 3D Security #1'}
+              ? 'Nobody’s Dog (Tezos 1/1 마스터 · 300 XTZ) × 세종대왕 나전칠기 어진 (SOVREIGN 1/1) × secp256k1 #2 (NEAR)'
+              : 'Nobody’s Dog (Tezos 1/1 Master · 300 XTZ) × King Sejong in Najeon Lacquer (SOVREIGN 1/1) × secp256k1 #2 (NEAR)'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -503,6 +503,15 @@ const App: React.FC = () => {
 
           {/* Curated Core Official Channels */}
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 text-xs">
+            <a 
+              href="https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? 'Nobody’s Dog (Tezos 1/1)' : 'Nobody’s Dog (Tezos 1/1)'}</span>
+              <ExternalLink size={11} />
+            </a>
             <a 
               href="https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293" 
               target="_blank" 
