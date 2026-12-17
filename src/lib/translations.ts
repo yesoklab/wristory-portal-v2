@@ -149,6 +149,19 @@ export interface TranslationDictionary {
       exhibitionBtn: string;
       ipfsBtn: string;
     };
+    nobodysDog: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      liveBtn: string;
+      collectionBtn: string;
+      githubBtn: string;
+    };
   };
   modal: {
     hdView: string;
@@ -197,7 +210,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: '멀티체인 생태계',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: '아카이브 작품',
-      masterpiecesVal: '9대 헤리티지',
+      masterpiecesVal: '10대 헤리티지',
       curation: '아키텍처',
       curationVal: 'Pure On-Chain Code',
       storage: '연재 · 뮤직',
@@ -321,6 +334,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         galleryBtn: 'SOVREIGN 갤러리',
         exhibitionBtn: '영구 전시관',
         ipfsBtn: 'GIF IPFS 원본'
+      },
+      nobodysDog: {
+        title: 'Nobody’s Dog (이름 없는 개)',
+        subtitle: '4장 인터랙티브 제너러티브 아트 · 비트코인 논쟁 2025–2026 (Tezos 1/1 마스터)',
+        chainBadge: 'Tezos FA2 · Nobody’s Dog 1/1 Master (Objkt #2 · 300 XTZ)',
+        quote: '"On the Internet, nobody knows you’re a dog. — 누가 말했는가가 아니라 무엇이 말해졌으며, 검증할 수 있는가가 중요하다."',
+        desc: '해시 문자로 그려진 개가 2025년과 2026년의 비트코인 논쟁을 지켜보는 4부작(Debate, Dispute, Prediction, Proposal) 인터랙티브 제너러티브 아트워크입니다. III장은 다섯 개의 예언을 신뢰도와 함께 SHA-256 해시로 봉인하여 2027-12-31 및 2028-12-31에 원문을 공개·검증할 수 있으며, 외부 라이브러리와 네트워크 요청이 전혀 없는 단일 자립 HTML 코드로 Tezos 1/1 마스터(#2)로 발행되었습니다.',
+        detail1: '구성: 4 Chapters · III장 SHA-256 봉인 예언 (crypto.subtle 검증) · Zero Network HTML',
+        detail2: '에디션: Tezos FA2 1/1 마스터 (300 XTZ · #2) · Base/Highlight 93점 컴패니언 예정 (2027.01.03)',
+        objktBtn: 'Objkt (1/1 · 300 XTZ)',
+        liveBtn: '인터랙티브 작품 실행',
+        collectionBtn: 'Nobody’s Dog 컬렉션',
+        githubBtn: 'GitHub & SHA-256'
       }
     },
     modal: {
@@ -368,7 +394,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: 'Multi-Chain',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: 'Archived Works',
-      masterpiecesVal: '9 Heritage Works',
+      masterpiecesVal: '10 Heritage Works',
       curation: 'Architecture',
       curationVal: 'Pure On-Chain Code',
       storage: 'Archive & Audio',
@@ -492,6 +518,19 @@ export const translations: Record<Lang, TranslationDictionary> = {
         galleryBtn: 'SOVREIGN Gallery',
         exhibitionBtn: 'Permanent Exhibition',
         ipfsBtn: 'GIF IPFS Master'
+      },
+      nobodysDog: {
+        title: 'Nobody’s Dog',
+        subtitle: 'Four-Chapter Interactive Generative Artwork · Bitcoin Debates 2025–2026 (Tezos 1/1)',
+        chainBadge: 'Tezos FA2 · Nobody’s Dog 1/1 Master (Objkt #2 · 300 XTZ)',
+        quote: '"Nobody’s name is shown; what matters is what was said, and whether it can be checked."',
+        desc: 'An interactive generative artwork in four chapters—Debate, Dispute, Prediction, Proposal—where a dog drawn in hash characters watches the Bitcoin debates of 2025 and 2026. Chapter III seals five dated forecasts as SHA-256 hashes with confidence levels for reveal on 2027-12-31 and 2028-12-31 via an offline Verify box. Built as one self-contained HTML file with zero external dependencies or network requests.',
+        detail1: 'Spec: 4 Chapters · Chapter III SHA-256 Sealed Predictions · Zero Network HTML',
+        detail2: 'Edition: Tezos FA2 1/1 Master (300 XTZ · #2) · Base/Highlight Companion Planned (2027-01-03)',
+        objktBtn: 'View on Objkt (300 XTZ)',
+        liveBtn: 'Launch Interactive Work',
+        collectionBtn: 'Objkt Collection',
+        githubBtn: 'GitHub & SHA-256'
       }
     },
     modal: {
