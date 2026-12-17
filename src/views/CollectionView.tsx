@@ -41,6 +41,25 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
 
   const curatedMasterpieces: CollectionItem[] = [
     {
+      id: 'nobodys-dog-tezos-master',
+      name: t.artworks.nobodysDog.title,
+      chain: 'TEZOS',
+      price: '300 XTZ · Tezos 1/1 Master',
+      count: 'Tezos FA2 · #2',
+      editionBadge: lang === 'ko' ? '최신 민팅 · Tezos 1/1 마스터 (300 XTZ)' : 'Latest Mint · Tezos 1/1 Master (300 XTZ)',
+      image: '/nobodys-dog/NobodysDog_cover.gif',
+      fallbackImage: 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/NobodysDog_cover.gif',
+      ipfsUrl: 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/index.html',
+      liveUrl: '/nobodys-dog/index.html',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2',
+      ctaLabel: t.artworks.nobodysDog.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2',
+      galleryUrl: 'https://objkt.com/collections/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff',
+      isMasterpiece: true,
+      desc: t.artworks.nobodysDog.desc
+    },
+    {
       id: 'portrait-of-king-sejong-najeon',
       name: t.artworks.sejongNajeon.title,
       chain: 'TEZOS',
@@ -235,12 +254,12 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
           {lang === 'ko' ? 'WRISTORY 공식 듀얼 큐레이션' : 'WRISTORY Curated Dual Showcase'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (9대 대표작)' : 'WRISTORY On-Chain Archive (9 Curated Works)'}
+          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (10대 대표작)' : 'WRISTORY On-Chain Archive (10 Curated Works)'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? 'SOVREIGN 영구 전시 초청작 「세종대왕 나전칠기 어진(1/1)」과 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
-            : 'Featured works across Tezos, NEAR & Base: Portrait of King Sejong in Najeon Lacquer (SOVREIGN 1/1), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? '최신 1/1 마스터 「Nobody’s Dog」과 SOVREIGN 영구 전시 초청작 「세종대왕 나전칠기 어진(1/1)」, 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
+            : 'Featured works across Tezos, NEAR & Base: Nobody’s Dog (Tezos 1/1 Master), Portrait of King Sejong in Najeon Lacquer (SOVREIGN 1/1), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
         </p>
       </div>
 
@@ -344,7 +363,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                     rel="noopener noreferrer"
                     className="py-2.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-amber-500/30"
                   >
-                    <span>SOVREIGN Gallery</span>
+                    <span>{item.id === 'nobodys-dog-tezos-master' ? (lang === 'ko' ? 'Nobody’s Dog 컬렉션' : 'Nobody’s Dog Collection') : 'SOVREIGN Gallery'}</span>
                     <ExternalLink size={11} />
                   </a>
                 ) : item.nearUrl ? (
