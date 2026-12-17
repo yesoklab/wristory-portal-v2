@@ -65,7 +65,15 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const SECP256K1_ZIP_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy';
   const SECP256K1_EXPLORER = 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3';
 
-  // Featured New Mint #1 (Tezos SOVREIGN Gallery Permanent Exhibition): Portrait of King Sejong in Najeon Lacquer
+  // Featured New Mint #1 (Tezos 1/1 Master): Nobody's Dog (이름 없는 개)
+  const NOBODYS_DOG_GIF = '/nobodys-dog/NobodysDog_cover.gif';
+  const NOBODYS_DOG_GIF_FALLBACK = 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/NobodysDog_cover.gif';
+  const NOBODYS_DOG_OBJKT = 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2';
+  const NOBODYS_DOG_COLLECTION = 'https://objkt.com/collections/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff';
+  const NOBODYS_DOG_LIVE_URL = '/nobodys-dog/index.html';
+  const NOBODYS_DOG_GITHUB = 'https://github.com/yesoklab/nobodys-dog';
+
+  // Featured New Mint #2 (Tezos SOVREIGN Gallery Permanent Exhibition): Portrait of King Sejong in Najeon Lacquer
   const SEJONG_NAJEON_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
   const SEJONG_NAJEON_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
   const SEJONG_NAJEON_OBJKT = 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293';
@@ -188,6 +196,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
     image: string;
     fallbackImage: string;
     ipfsUrl: string;
+    liveUrl?: string;
     mediaType?: 'image' | 'video';
     poster?: string;
     primaryAction: { label: string; url: string };
@@ -198,7 +207,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [copiedContract, setCopiedContract] = useState<boolean>(false);
 
   // Spotlight Switcher & Collapsed-by-Default Disclosures
-  const [selectedMintTab, setSelectedMintTab] = useState<'SEJONG_NAJEON' | 'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('SEJONG_NAJEON');
+  const [selectedMintTab, setSelectedMintTab] = useState<'NOBODYS_DOG' | 'SEJONG_NAJEON' | 'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('NOBODYS_DOG');
   const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
@@ -233,7 +242,8 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
     primaryLabel: string,
     primaryUrl: string,
     mediaType: 'image' | 'video' = 'image',
-    poster?: string
+    poster?: string,
+    liveUrl?: string
   ) => {
     setActiveModalItem({
       id,
@@ -241,7 +251,8 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
       subtitle,
       image,
       fallbackImage,
-      ipfsUrl: image,
+      ipfsUrl: liveUrl || image,
+      liveUrl,
       mediaType,
       poster,
       primaryAction: { label: primaryLabel, url: primaryUrl }
@@ -352,6 +363,17 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
               <button
                 type="button"
+                onClick={() => setSelectedMintTab('NOBODYS_DOG')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'NOBODYS_DOG'
+                    ? 'bg-cyan-400 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                01 · Nobody’s Dog (1/1)
+              </button>
+              <button
+                type="button"
                 onClick={() => setSelectedMintTab('SEJONG_NAJEON')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   selectedMintTab === 'SEJONG_NAJEON'
@@ -359,7 +381,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                01 · King Sejong (SOVREIGN)
+                02 · King Sejong (SOVREIGN)
               </button>
               <button
                 type="button"
@@ -370,7 +392,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                02 · secp256k1 #2 (NEAR)
+                03 · secp256k1 #2 (NEAR)
               </button>
               <button
                 type="button"
@@ -381,7 +403,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                03 · AI Security #1
+                04 · AI Security #1
               </button>
               <button
                 type="button"
@@ -392,7 +414,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                04 · HANGUL CLOCK (1446)
+                05 · HANGUL CLOCK (1446)
               </button>
             </div>
             <button
@@ -400,14 +422,150 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ml-1"
             >
               <Layers size={13} />
-              <span>{lang === 'ko' ? '전체 아카이브 (9작품)' : 'Full Archive (9 Works)'}</span>
+              <span>{lang === 'ko' ? '전체 아카이브 (10작품)' : 'Full Archive (10 Works)'}</span>
               <ArrowUpRight size={13} />
             </button>
           </div>
         </div>
 
         {/* Focused Showcase: Selected New Mint */}
-        {selectedMintTab === 'SEJONG_NAJEON' ? (
+        {selectedMintTab === 'NOBODYS_DOG' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-cyan-500/35 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'nobodysDog',
+                    t.artworks.nobodysDog.title,
+                    t.artworks.nobodysDog.subtitle,
+                    NOBODYS_DOG_GIF,
+                    NOBODYS_DOG_GIF_FALLBACK,
+                    t.artworks.nobodysDog.objktBtn,
+                    NOBODYS_DOG_OBJKT,
+                    'image',
+                    undefined,
+                    NOBODYS_DOG_LIVE_URL
+                  )}
+                  className="relative aspect-[16/11] w-full rounded-xl bg-[#0e171c] overflow-hidden border border-cyan-500/30 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 및 라이브 인터랙티브 실행' : 'Click to inspect in HD or launch live'}
+                >
+                  <img
+                    src={NOBODYS_DOG_GIF}
+                    alt={t.artworks.nobodysDog.title}
+                    className="w-full h-full object-contain bg-[#0e171c]"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = NOBODYS_DOG_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-cyan-300">4 CHAPTERS · SHA-256 COMMIT-REVEAL · ZERO NETWORK</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-cyan-400" />
+                      <span>HD / LIVE</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-cyan-300 font-semibold">TEZOS FA2 · 1/1 MASTER</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300 font-semibold">300 XTZ (Objkt #2)</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">Dec 17, 2026</span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.nobodysDog.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.nobodysDog.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-cyan-500/25 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
+                    {t.artworks.nobodysDog.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.nobodysDog.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.nobodysDog.detail1}</div>
+                    <div className="truncate">{t.artworks.nobodysDog.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={NOBODYS_DOG_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.nobodysDog.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={NOBODYS_DOG_LIVE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.nobodysDog.liveBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={NOBODYS_DOG_COLLECTION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-cyan-950/60 hover:bg-cyan-900/70 text-cyan-200 rounded-lg font-semibold transition-colors border border-cyan-500/40 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.nobodysDog.collectionBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={NOBODYS_DOG_GITHUB}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.nobodysDog.githubBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'nobodysDog',
+                        t.artworks.nobodysDog.title,
+                        t.artworks.nobodysDog.subtitle,
+                        NOBODYS_DOG_GIF,
+                        NOBODYS_DOG_GIF_FALLBACK,
+                        t.artworks.nobodysDog.objktBtn,
+                        NOBODYS_DOG_OBJKT,
+                        'image',
+                        undefined,
+                        NOBODYS_DOG_LIVE_URL
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-cyan-400" />
+                      <span>{t.modal.interactive}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'SEJONG_NAJEON' ? (
           <article className="rounded-2xl bg-slate-900/80 border border-amber-500/35 p-5 sm:p-8 text-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between gap-3">
@@ -1760,6 +1918,13 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     <source src={activeModalItem.image} type="video/webm" />
                   </video>
                 )
+              ) : isInteractiveMode && activeModalItem.liveUrl ? (
+                <iframe
+                  src={activeModalItem.liveUrl}
+                  title={activeModalItem.title}
+                  className="w-[88vw] max-w-[920px] h-[72vh] max-h-[680px] border border-cyan-500/30 rounded-xl bg-[#0e171c] shadow-2xl"
+                  sandbox="allow-scripts allow-same-origin"
+                />
               ) : (
                 <img
                   src={activeModalItem.image}
@@ -1778,15 +1943,29 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
             className="max-w-6xl mx-auto w-full pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-white"
             onClick={(e) => e.stopPropagation()}
           >
-            <a
-              href={activeModalItem.ipfsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-bold transition-colors flex items-center gap-1"
-            >
-              <span>{t.modal.ipfsLink}</span>
-              <ExternalLink size={12} />
-            </a>
+            <div className="flex items-center gap-2">
+              {activeModalItem.liveUrl && (
+                <button
+                  onClick={() => setIsInteractiveMode((prev) => !prev)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
+                    isInteractiveMode
+                      ? 'bg-cyan-400 text-slate-950 border-cyan-300'
+                      : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                  }`}
+                >
+                  {isInteractiveMode ? t.modal.staticView : t.modal.interactive}
+                </button>
+              )}
+              <a
+                href={activeModalItem.ipfsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-bold transition-colors flex items-center gap-1"
+              >
+                <span>{t.modal.ipfsLink}</span>
+                <ExternalLink size={12} />
+              </a>
+            </div>
 
             <a
               href={activeModalItem.primaryAction.url}
