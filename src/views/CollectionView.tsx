@@ -43,10 +43,10 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
     {
       id: 'nobodys-dog-tezos-master',
       name: t.artworks.nobodysDog.title,
-      chain: 'TEZOS',
-      price: '300 XTZ · Tezos 1/1 Master',
-      count: 'Tezos FA2 · #2',
-      editionBadge: lang === 'ko' ? '최신 민팅 · Tezos 1/1 마스터 (300 XTZ)' : 'Latest Mint · Tezos 1/1 Master (300 XTZ)',
+      chain: 'DUAL',
+      price: '300 XTZ (1/1) · 0.0027 ETH (93 Eds)',
+      count: 'Tezos FA2 #2 × Base ERC-1155',
+      editionBadge: lang === 'ko' ? 'Tezos 1/1 × Base Highlight 93점 (2027.01.03 오픈)' : 'Tezos 1/1 × Base Highlight 93 Eds (Opens 2027-01-03)',
       image: '/nobodys-dog/NobodysDog_cover.gif',
       fallbackImage: 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/NobodysDog_cover.gif',
       ipfsUrl: 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/index.html',
@@ -55,6 +55,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
       url: 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2',
       ctaLabel: t.artworks.nobodysDog.objktBtn,
       objktUrl: 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2',
+      highlightUrl: 'https://highlight.xyz/mint/8453:0xf6a19fbeab9531f9e9d56aed56870ea53e8f9f57:1',
       galleryUrl: 'https://objkt.com/collections/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff',
       isMasterpiece: true,
       desc: t.artworks.nobodysDog.desc
@@ -62,16 +63,18 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
     {
       id: 'portrait-of-king-sejong-najeon',
       name: t.artworks.sejongNajeon.title,
-      chain: 'TEZOS',
-      price: 'SOVREIGN Permanent · 1/1',
-      count: 'Tezos FA2 · #293',
-      editionBadge: lang === 'ko' ? '영구 전시 초청 · SOVREIGN GALLERY (1/1)' : 'Permanent Exhibition · SOVREIGN GALLERY (1/1)',
-      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
-      fallbackImage: 'https://ipfs.io/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
-      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4',
+      chain: 'DUAL',
+      price: '0.003 ETH (14 Eds) · V1 1/1',
+      count: 'Base ERC-721 × Tezos FA2',
+      editionBadge: lang === 'ko' ? 'V2 Base ERC-721 · Highlight 14점 (0.003 ETH)' : 'V2 Base ERC-721 · Highlight 14 Eds (0.003 ETH)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli',
       fitContain: true,
-      url: 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293',
-      ctaLabel: t.artworks.sejongNajeon.objktBtn,
+      url: 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090',
+      ctaLabel: t.artworks.sejongNajeon.highlightBtn,
+      highlightUrl: 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090',
+      openseaUrl: 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1',
       objktUrl: 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293',
       galleryUrl: 'https://objkt.com/galleries/sovreign',
       isMasterpiece: true,
@@ -258,8 +261,8 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? '최신 1/1 마스터 「Nobody’s Dog」과 SOVREIGN 영구 전시 초청작 「세종대왕 나전칠기 어진(1/1)」, 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
-            : 'Featured works across Tezos, NEAR & Base: Nobody’s Dog (Tezos 1/1 Master), Portrait of King Sejong in Najeon Lacquer (SOVREIGN 1/1), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? '최신 1/1 마스터 「Nobody’s Dog」과 Base ERC-721 V2 「세종대왕 나전칠기 어진(14점 · V1 SOVREIGN #293 아카이브)」, 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
+            : 'Featured works across Base, Tezos & NEAR: Nobody’s Dog (Tezos 1/1 × Base 93 Eds), Portrait of King Sejong in Najeon Lacquer V2 (Base ERC-721 · 14 Eds, V1 SOVREIGN #293 archive), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
         </p>
       </div>
 
@@ -356,14 +359,34 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
               </a>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                {item.galleryUrl ? (
+                {item.id === 'nobodys-dog-tezos-master' && item.highlightUrl ? (
+                  <a 
+                    href={item.highlightUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-emerald-500/30"
+                  >
+                    <span>{lang === 'ko' ? 'Highlight Base (93점 · 2027.01.03)' : 'Highlight Base (93 Eds)'}</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : item.id === 'portrait-of-king-sejong-najeon' && item.openseaUrl ? (
+                  <a 
+                    href={item.openseaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-blue-500/30"
+                  >
+                    <span>OpenSea (#1)</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : item.galleryUrl ? (
                   <a 
                     href={item.galleryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-amber-500/30"
                   >
-                    <span>{item.id === 'nobodys-dog-tezos-master' ? (lang === 'ko' ? 'Nobody’s Dog 컬렉션' : 'Nobody’s Dog Collection') : 'SOVREIGN Gallery'}</span>
+                    <span>SOVREIGN Gallery</span>
                     <ExternalLink size={11} />
                   </a>
                 ) : item.nearUrl ? (
