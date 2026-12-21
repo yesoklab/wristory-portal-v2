@@ -65,17 +65,22 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const SECP256K1_ZIP_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy';
   const SECP256K1_EXPLORER = 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3';
 
-  // Featured New Mint #1 (Tezos 1/1 Master): Nobody's Dog (이름 없는 개)
+  // Featured New Mint #1 (Tezos 1/1 Master × Base Highlight 93 Eds): Nobody's Dog (이름 없는 개)
   const NOBODYS_DOG_GIF = '/nobodys-dog/NobodysDog_cover.gif';
   const NOBODYS_DOG_GIF_FALLBACK = 'https://raw.githubusercontent.com/yesoklab/nobodys-dog/main/NobodysDog_cover.gif';
   const NOBODYS_DOG_OBJKT = 'https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2';
   const NOBODYS_DOG_COLLECTION = 'https://objkt.com/collections/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff';
+  const NOBODYS_DOG_HIGHLIGHT = 'https://highlight.xyz/mint/8453:0xf6a19fbeab9531f9e9d56aed56870ea53e8f9f57:1';
+  const NOBODYS_DOG_BASESCAN = 'https://basescan.org/address/0xf6a19fbeab9531f9e9d56aed56870ea53e8f9f57';
   const NOBODYS_DOG_LIVE_URL = '/nobodys-dog/index.html';
   const NOBODYS_DOG_GITHUB = 'https://github.com/yesoklab/nobodys-dog';
 
-  // Featured New Mint #2 (Tezos SOVREIGN Gallery Permanent Exhibition): Portrait of King Sejong in Najeon Lacquer
-  const SEJONG_NAJEON_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
-  const SEJONG_NAJEON_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeihukfcjgfnzcb6jgn2g3a7zdvpr7xha67es3xdrianl5uqd22qiu4';
+  // Featured New Mint #2: Portrait of King Sejong in Najeon Lacquer V2 (Base ERC-721 × Tezos V1 SOVREIGN Provenance)
+  const SEJONG_NAJEON_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli';
+  const SEJONG_NAJEON_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli';
+  const SEJONG_NAJEON_V2_HIGHLIGHT = 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090';
+  const SEJONG_NAJEON_V2_OPENSEA = 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1';
+  const SEJONG_NAJEON_V2_BASESCAN = 'https://basescan.org/address/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec';
   const SEJONG_NAJEON_OBJKT = 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293';
   const SEJONG_NAJEON_GALLERY = 'https://objkt.com/galleries/sovreign';
   const SEJONG_NAJEON_EXHIBITION = 'https://objkt.com/exhibitions/permanent-collection-31549765';
@@ -381,7 +386,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                02 · King Sejong (SOVREIGN)
+                02 · King Sejong V2 (Base)
               </button>
               <button
                 type="button"
@@ -470,11 +475,11 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                    <span className="text-cyan-300 font-semibold">TEZOS FA2 · 1/1 MASTER</span>
+                    <span className="text-cyan-300 font-semibold">TEZOS 1/1 (300 XTZ)</span>
+                    <span aria-hidden="true">×</span>
+                    <span className="text-emerald-300 font-semibold">BASE ERC-1155 (93 EDS · 0.0027 ETH)</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-amber-300 font-semibold">300 XTZ (Objkt #2)</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-emerald-300 font-semibold">Dec 17, 2026</span>
+                    <span className="text-amber-300 font-semibold">Opens 2027-01-03</span>
                   </div>
 
                   <div>
@@ -513,24 +518,42 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                       <ArrowUpRight size={14} />
                     </a>
                     <a
-                      href={NOBODYS_DOG_LIVE_URL}
+                      href={NOBODYS_DOG_HIGHLIGHT}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                     >
-                      <span>{t.artworks.nobodysDog.liveBtn}</span>
+                      <span>{t.artworks.nobodysDog.highlightBtn}</span>
                       <ArrowUpRight size={14} />
                     </a>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <a
-                      href={NOBODYS_DOG_COLLECTION}
+                      href={NOBODYS_DOG_LIVE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="py-2 px-3.5 bg-cyan-950/60 hover:bg-cyan-900/70 text-cyan-200 rounded-lg font-semibold transition-colors border border-cyan-500/40 flex items-center gap-1.5"
                     >
+                      <span>{t.artworks.nobodysDog.liveBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={NOBODYS_DOG_COLLECTION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
                       <span>{t.artworks.nobodysDog.collectionBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={NOBODYS_DOG_BASESCAN}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 rounded-lg font-semibold transition-colors border border-emerald-500/35 flex items-center gap-1.5"
+                    >
+                      <span>BaseScan</span>
                       <ExternalLink size={11} />
                     </a>
                     <a
@@ -576,8 +599,8 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     t.artworks.sejongNajeon.subtitle,
                     SEJONG_NAJEON_GIF,
                     SEJONG_NAJEON_GIF_FALLBACK,
-                    t.artworks.sejongNajeon.objktBtn,
-                    SEJONG_NAJEON_OBJKT
+                    t.artworks.sejongNajeon.highlightBtn,
+                    SEJONG_NAJEON_V2_HIGHLIGHT
                   )}
                   className="relative aspect-[16/11] w-full rounded-xl bg-black overflow-hidden border border-amber-500/30 cursor-pointer group"
                   title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
@@ -592,7 +615,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                     }}
                   />
                   <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
-                    <span className="font-mono text-amber-300">SOVREIGN PERMANENT · NAJEON CHILGI · 1446</span>
+                    <span className="font-mono text-amber-300">BASE ERC-721 · NAJEON CHILGI · 1446 · V2</span>
                     <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
                       <Maximize2 size={12} className="text-amber-400" />
                       <span>HD</span>
@@ -604,9 +627,11 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                    <span className="text-amber-300 font-semibold">SOVREIGN GALLERY · PERMANENT EXHIBITION</span>
+                    <span className="text-amber-300 font-semibold">BASE ERC-721 (V2)</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-emerald-300 font-semibold">Tezos FA2 #293 (1 / 1)</span>
+                    <span className="text-emerald-300 font-semibold">14 EDS · 0.003 ETH · 10%</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-cyan-300 font-semibold">Dec 2026</span>
                   </div>
 
                   <div>
@@ -635,32 +660,59 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                 <div className="space-y-2.5 pt-4 border-t border-slate-800">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
-                      href={SEJONG_NAJEON_OBJKT}
+                      href={SEJONG_NAJEON_V2_HIGHLIGHT}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="py-3 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                     >
                       <Sparkles size={14} />
-                      <span>{t.artworks.sejongNajeon.objktBtn}</span>
+                      <span>{t.artworks.sejongNajeon.highlightBtn}</span>
                       <ArrowUpRight size={14} />
                     </a>
                     <a
-                      href={SEJONG_NAJEON_GALLERY}
+                      href={SEJONG_NAJEON_V2_OPENSEA}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                      className="py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                     >
-                      <span>{t.artworks.sejongNajeon.galleryBtn}</span>
+                      <span>{t.artworks.sejongNajeon.openseaBtn}</span>
                       <ArrowUpRight size={14} />
                     </a>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <a
-                      href={SEJONG_NAJEON_EXHIBITION}
+                      href={SEJONG_NAJEON_V2_BASESCAN}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 rounded-lg font-semibold transition-colors border border-emerald-500/35 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.sejongNajeon.basescanBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={SEJONG_NAJEON_OBJKT}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="py-2 px-3.5 bg-amber-950/60 hover:bg-amber-900/70 text-amber-200 rounded-lg font-semibold transition-colors border border-amber-500/40 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.sejongNajeon.objktBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={SEJONG_NAJEON_GALLERY}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-amber-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.sejongNajeon.galleryBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <a
+                      href={SEJONG_NAJEON_EXHIBITION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
                     >
                       <span>{t.artworks.sejongNajeon.exhibitionBtn}</span>
                       <ExternalLink size={11} />
@@ -681,8 +733,8 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
                         t.artworks.sejongNajeon.subtitle,
                         SEJONG_NAJEON_GIF,
                         SEJONG_NAJEON_GIF_FALLBACK,
-                        t.artworks.sejongNajeon.objktBtn,
-                        SEJONG_NAJEON_OBJKT
+                        t.artworks.sejongNajeon.highlightBtn,
+                        SEJONG_NAJEON_V2_HIGHLIGHT
                       )}
                       className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
                     >
