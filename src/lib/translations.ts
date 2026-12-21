@@ -144,6 +144,9 @@ export interface TranslationDictionary {
       desc: string;
       detail1: string;
       detail2: string;
+      highlightBtn: string;
+      openseaBtn: string;
+      basescanBtn: string;
       objktBtn: string;
       galleryBtn: string;
       exhibitionBtn: string;
@@ -158,6 +161,7 @@ export interface TranslationDictionary {
       detail1: string;
       detail2: string;
       objktBtn: string;
+      highlightBtn: string;
       liveBtn: string;
       collectionBtn: string;
       githubBtn: string;
@@ -323,27 +327,31 @@ export const translations: Record<Lang, TranslationDictionary> = {
         ipfsBtn: 'GIF IPFS 원본'
       },
       sejongNajeon: {
-        title: '세종대왕 나전칠기 어진 (Portrait of King Sejong in Najeon Lacquer)',
-        subtitle: 'SOVREIGN GALLERY 영구 전시(Permanent Exhibition) 초청작 · Tezos FA2 (1/1)',
-        chainBadge: 'Tezos FA2 · SOVREIGN Gallery Permanent Collection (#293 · 1/1)',
+        title: '세종대왕 나전칠기 어진 V2 (Portrait of King Sejong in Najeon Lacquer)',
+        subtitle: 'Base ERC-721 · Highlight 14 Editions (0.003 ETH) × Tezos SOVREIGN 영구 전시 아카이브',
+        chainBadge: 'Base ERC-721 V2 (14 Eds · 0.003 ETH) × Tezos FA2 V1 (#293 · 1/1)',
         quote: '"검은 옻칠 바탕 위에 수천 개의 자개 조각을 하나하나 상감하고, 빛의 각도에 따라 에메랄드·로열 바이올렛·진주·금빛으로 일렁이는 세종대왕 어진과 1446년 훈민정음 해례본."',
-        desc: '한국 전통 나전칠기 공예의 언어로 세종대왕 어진을 재해석한 디지털 헤리티지 아트워크입니다. 붉은 곤룡포와 진주빛 용보, 어좌가 각기 다른 자개 질감으로 놓이고 금선·청동선 윤곽이 어우러지며, 마우스 움직임과 느린 빛의 흐름에 따라 자개 빛깔이 살아 숨 쉽니다. 하단에는 발음기관을 본뜬 오음 기본자(ㄱ·ㄴ·ㅁ·ㅅ·ㅇ)와 천·지·인 삼재(·, ㅡ, ㅣ)를 통해 1446년 훈민정음 해례본의 창제 원리를 함께 기리며, 외부 라이브러리나 네트워크 요청 없는 단일 HTML 파일로 영구 보존됩니다.',
-        detail1: '구성: 단일 HTML 자립 코드 (Zero Network / Zero External Libraries) · 나전 광학 셰이더',
-        detail2: '전시: SOVREIGN GALLERY 영구 컬렉션 초청작 (#293 · 1/1 Edition · 10% Royalty)',
-        objktBtn: 'Objkt (#293 · 1/1) 감상',
+        desc: '한국 전통 나전칠기 공예의 언어로 세종대왕 어진을 재해석한 디지털 헤리티지 아트워크 V2입니다. 붉은 곤룡포와 진주빛 용보, 어좌가 각기 다른 자개 질감으로 놓이고 금선·청동선 윤곽이 어우러지며, 마우스 움직임과 느린 빛의 흐름에 따라 자개 빛깔이 살아 숨 쉽니다. 하단에는 발음기관을 본뜬 오음 기본자(ㄱ·ㄴ·ㅁ·ㅅ·ㅇ)와 천·지·인 삼재(·, ㅡ, ㅣ)를 통해 1446년 훈민정음 해례본의 창제 원리를 기리며, 외부 라이브러리·네트워크 요청 없는 단일 HTML로 Base ERC-721(Highlight 14 에디션 · Token #1 발행 완료)에 민팅되었습니다. 기존 Tezos SOVREIGN 영구 전시 초청작(#293 · 1/1) 아카이브도 함께 보존합니다.',
+        detail1: 'Base V2: ERC-721 · 14 Eds · 0.003 ETH · 10% 로열티 · Vector ID 10594 (Dec 2026)',
+        detail2: 'Contract: 0xafef...88ec (8453:...0) · V1 아카이브: Tezos SOVREIGN #293 (1/1)',
+        highlightBtn: 'Highlight 민팅 (0.003 ETH)',
+        openseaBtn: 'OpenSea (#1)',
+        basescanBtn: 'BaseScan',
+        objktBtn: 'Tezos V1 (#293)',
         galleryBtn: 'SOVREIGN 갤러리',
         exhibitionBtn: '영구 전시관',
         ipfsBtn: 'GIF IPFS 원본'
       },
       nobodysDog: {
         title: 'Nobody’s Dog (이름 없는 개)',
-        subtitle: '4장 인터랙티브 제너러티브 아트 · 비트코인 논쟁 2025–2026 (Tezos 1/1 마스터)',
-        chainBadge: 'Tezos FA2 · Nobody’s Dog 1/1 Master (Objkt #2 · 300 XTZ)',
+        subtitle: '4장 인터랙티브 제너러티브 아트 · 비트코인 논쟁 2025–2026 (Tezos 1/1 × Base 93 Eds)',
+        chainBadge: 'Tezos FA2 1/1 Master (Objkt #2 · 300 XTZ) × Base ERC-1155 (Highlight · 93 Eds)',
         quote: '"On the Internet, nobody knows you’re a dog. — 누가 말했는가가 아니라 무엇이 말해졌으며, 검증할 수 있는가가 중요하다."',
-        desc: '해시 문자로 그려진 개가 2025년과 2026년의 비트코인 논쟁을 지켜보는 4부작(Debate, Dispute, Prediction, Proposal) 인터랙티브 제너러티브 아트워크입니다. III장은 다섯 개의 예언을 신뢰도와 함께 SHA-256 해시로 봉인하여 2027-12-31 및 2028-12-31에 원문을 공개·검증할 수 있으며, 외부 라이브러리와 네트워크 요청이 전혀 없는 단일 자립 HTML 코드로 Tezos 1/1 마스터(#2)로 발행되었습니다.',
+        desc: '해시 문자로 그려진 개가 2025년과 2026년의 비트코인 논쟁을 지켜보는 4부작(Debate, Dispute, Prediction, Proposal) 인터랙티브 제너러티브 아트워크입니다. III장은 다섯 개의 예언을 신뢰도와 함께 SHA-256 해시로 봉인하여 2027-12-31 및 2028-12-31에 원문을 공개·검증할 수 있으며, 외부 라이브러리와 네트워크 요청이 전혀 없는 단일 자립 HTML 코드로 Tezos 1/1 마스터(#2)와 Base ERC-1155 93 에디션(Highlight · 2027-01-03 민팅 오픈)으로 연결됩니다.',
         detail1: '구성: 4 Chapters · III장 SHA-256 봉인 예언 (crypto.subtle 검증) · Zero Network HTML',
-        detail2: '에디션: Tezos FA2 1/1 마스터 (300 XTZ · #2) · Base/Highlight 93점 컴패니언 예정 (2027.01.03)',
+        detail2: 'Tezos 1/1 (300 XTZ · #2) × Base Highlight 93 Eds (0.0027 ETH · 2027.01.03 오픈 · 0xF6A1...9F57)',
         objktBtn: 'Objkt (1/1 · 300 XTZ)',
+        highlightBtn: 'Base Highlight (93 Eds · 2027.01.03)',
         liveBtn: '인터랙티브 작품 실행',
         collectionBtn: 'Nobody’s Dog 컬렉션',
         githubBtn: 'GitHub & SHA-256'
@@ -507,27 +515,31 @@ export const translations: Record<Lang, TranslationDictionary> = {
         ipfsBtn: 'GIF IPFS Master'
       },
       sejongNajeon: {
-        title: 'Portrait of King Sejong in Najeon Lacquer',
-        subtitle: 'SOVREIGN GALLERY Permanent Exhibition · Tezos FA2 1/1 Invited Masterpiece',
-        chainBadge: 'Tezos FA2 · SOVREIGN Gallery Permanent Collection (#293 · 1/1)',
+        title: 'Portrait of King Sejong in Najeon Lacquer (V2)',
+        subtitle: 'Base ERC-721 · Highlight 14 Editions (0.003 ETH) × Tezos SOVREIGN Provenance Archive',
+        chainBadge: 'Base ERC-721 V2 (14 Eds · 0.003 ETH) × Tezos FA2 V1 (#293 · 1/1)',
         quote: '"Thousands of tiny mother-of-pearl shell pieces laid one by one on deep black lacquer—shifting through emerald, royal violet, pearl, and gold."',
-        desc: 'A digital heritage artwork translating the royal portrait of King Sejong the Great into Korea’s traditional najeon chilgi (mother-of-pearl lacquer craft). The red royal robe, pearl-white dragon roundel, and throne are inlaid in distinct materials traced in thin gold and bronze lines, shimmering as light drifts across the surface. Below the portrait, the five basic consonants and three basic vowels honor the 1446 Hunminjeongeum Haerye—built as one self-contained HTML file with zero network requests or external libraries.',
-        detail1: 'Spec: Self-Contained HTML (Zero Network / Zero Libraries) · Najeon Iridescence',
-        detail2: 'Exhibition: SOVREIGN GALLERY Permanent Collection (#293 · 1/1 Edition)',
-        objktBtn: 'View on Objkt (#293 · 1/1)',
+        desc: 'V2 Base edition of the digital heritage artwork translating the royal portrait of King Sejong the Great into Korea’s traditional najeon chilgi (mother-of-pearl lacquer craft). The red royal robe, pearl-white dragon roundel, and throne shimmer in gold and bronze wire outlines as light drifts across the surface. Below the portrait, the five basic consonants and three basic vowels honor the 1446 Hunminjeongeum Haerye—built as one self-contained HTML file with zero network requests or external libraries. Minted on Base ERC-721 via Highlight (14 editions, 0.003 ETH, 10% royalty, Token #1 minted), preserving the invited Tezos SOVREIGN Permanent Exhibition (#293 · 1/1) provenance link.',
+        detail1: 'Base V2: ERC-721 · 14 Eds · 0.003 ETH · 10% Royalty · Vector ID 10594 (Dec 2026)',
+        detail2: 'Contract: 0xafef...88ec (8453:...0) · V1 Provenance: Tezos SOVREIGN #293 (1/1)',
+        highlightBtn: 'Mint on Highlight (0.003 ETH)',
+        openseaBtn: 'OpenSea (#1)',
+        basescanBtn: 'BaseScan',
+        objktBtn: 'Tezos V1 (#293)',
         galleryBtn: 'SOVREIGN Gallery',
         exhibitionBtn: 'Permanent Exhibition',
         ipfsBtn: 'GIF IPFS Master'
       },
       nobodysDog: {
         title: 'Nobody’s Dog',
-        subtitle: 'Four-Chapter Interactive Generative Artwork · Bitcoin Debates 2025–2026 (Tezos 1/1)',
-        chainBadge: 'Tezos FA2 · Nobody’s Dog 1/1 Master (Objkt #2 · 300 XTZ)',
+        subtitle: 'Four-Chapter Interactive Generative Artwork · Tezos 1/1 Master × Base 93 Editions',
+        chainBadge: 'Tezos FA2 1/1 (Objkt #2 · 300 XTZ) × Base ERC-1155 (Highlight · 93 Eds)',
         quote: '"Nobody’s name is shown; what matters is what was said, and whether it can be checked."',
-        desc: 'An interactive generative artwork in four chapters—Debate, Dispute, Prediction, Proposal—where a dog drawn in hash characters watches the Bitcoin debates of 2025 and 2026. Chapter III seals five dated forecasts as SHA-256 hashes with confidence levels for reveal on 2027-12-31 and 2028-12-31 via an offline Verify box. Built as one self-contained HTML file with zero external dependencies or network requests.',
+        desc: 'An interactive generative artwork in four chapters—Debate, Dispute, Prediction, Proposal—where a dog drawn in hash characters watches the Bitcoin debates of 2025 and 2026. Chapter III seals five dated forecasts as SHA-256 hashes with confidence levels for reveal on 2027-12-31 and 2028-12-31 via an offline Verify box. Built as one self-contained HTML file with zero external dependencies—minted as a Tezos 1/1 master (#2) with a companion Base ERC-1155 edition of 93 opening January 3, 2027 on Highlight.',
         detail1: 'Spec: 4 Chapters · Chapter III SHA-256 Sealed Predictions · Zero Network HTML',
-        detail2: 'Edition: Tezos FA2 1/1 Master (300 XTZ · #2) · Base/Highlight Companion Planned (2027-01-03)',
+        detail2: 'Tezos 1/1 (300 XTZ · #2) × Base Highlight 93 Eds (0.0027 ETH · Opens 2027-01-03 · 0xF6A1...9F57)',
         objktBtn: 'View on Objkt (300 XTZ)',
+        highlightBtn: 'Base Highlight (93 Eds · Jan 3)',
         liveBtn: 'Launch Interactive Work',
         collectionBtn: 'Objkt Collection',
         githubBtn: 'GitHub & SHA-256'
