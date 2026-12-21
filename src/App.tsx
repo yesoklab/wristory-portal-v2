@@ -199,8 +199,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? 'Nobody’s Dog (Tezos 1/1 마스터 · 300 XTZ) × 세종대왕 나전칠기 어진 (SOVREIGN 1/1) × secp256k1 #2 (NEAR)'
-              : 'Nobody’s Dog (Tezos 1/1 Master · 300 XTZ) × King Sejong in Najeon Lacquer (SOVREIGN 1/1) × secp256k1 #2 (NEAR)'}
+              ? 'Nobody’s Dog (Tezos 1/1 · Base Highlight 93점 2027.01.03) × 세종대왕 나전칠기 어진 V2 (Base ERC-721 · 14점) × secp256k1 #2'
+              : 'Nobody’s Dog (Tezos 1/1 × Base Highlight 93 Eds · 2027-01-03) × King Sejong V2 (Base ERC-721 · 14 Eds) × secp256k1 #2'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -509,16 +509,43 @@ const App: React.FC = () => {
               rel="noopener noreferrer" 
               className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
             >
-              <span>{lang === 'ko' ? 'Nobody’s Dog (Tezos 1/1)' : 'Nobody’s Dog (Tezos 1/1)'}</span>
+              <span>Nobody’s Dog (Tezos 1/1)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://highlight.xyz/mint/8453:0xf6a19fbeab9531f9e9d56aed56870ea53e8f9f57:1" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>Nobody’s Dog (Base · 93 Eds)</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '세종대왕 V2 (Base Highlight)' : 'King Sejong V2 (Highlight)'}</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-blue-300 border border-blue-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '세종대왕 V2 (OpenSea #1)' : 'King Sejong V2 (OpenSea #1)'}</span>
               <ExternalLink size={11} />
             </a>
             <a 
               href="https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-200 border border-amber-500/30 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
             >
-              <span>{lang === 'ko' ? '세종대왕 나전칠기 (SOVREIGN 1/1)' : 'King Sejong Najeon (SOVREIGN 1/1)'}</span>
+              <span>{lang === 'ko' ? '세종대왕 V1 (SOVREIGN 1/1)' : 'King Sejong V1 (SOVREIGN 1/1)'}</span>
               <ExternalLink size={11} />
             </a>
             <a 
