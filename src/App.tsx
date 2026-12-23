@@ -33,6 +33,7 @@ import MigrationPortalView from './views/MigrationPortalView';
 import CollectionView from './views/CollectionView';
 import RegulatoryResearchView from './views/RegulatoryResearchView';
 import WinterGreetingModal from './components/WinterGreetingModal';
+import FloatingThemePlayer from './components/FloatingThemePlayer';
 import { getCuratorResponse } from './services/geminiService';
 import { translations, Lang } from './lib/translations';
 
@@ -64,6 +65,9 @@ const App: React.FC = () => {
   // 2026 X-mas / Year-End Gratitude Card Popup State
   const XMAS_DISMISS_KEY = 'yesoklab_xmas_2026_dismissed';
   const [showWinterCard, setShowWinterCard] = useState<boolean>(false);
+
+  // Floating WRISTORY Theme Song Mini-Player State
+  const [showThemePlayer, setShowThemePlayer] = useState<boolean>(false);
 
   // Official Assets & URLs (Unified Token Logo across Base & Tezos)
   const OFFICIAL_LOGO_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreid77edatmd2n2bizvm5e3cvguzbi34ioi7zh5vsc4uikmwqvch3y4';
@@ -627,6 +631,15 @@ const App: React.FC = () => {
               <ExternalLink size={11} />
             </a>
             <a 
+              href="https://suno.com/s/gZRB5EXcm2FGPFuc" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/35 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? 'WRISTORY 테마송 (Suno)' : 'WRISTORY Theme (Suno)'}</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
               href="https://www.wristory.co.kr/music/index.html" 
               target="_blank" 
               rel="noopener noreferrer" 
@@ -772,7 +785,10 @@ const App: React.FC = () => {
       <WinterGreetingModal
         isOpen={showWinterCard}
         lang={lang}
-        onClose={() => setShowWinterCard(false)}
+        onClose={() => {
+          setShowWinterCard(false);
+          setShowThemePlayer(true);
+        }}
         onDismissToday={() => {
           try {
             localStorage.setItem(XMAS_DISMISS_KEY, new Date().toISOString().slice(0, 10));
@@ -780,7 +796,16 @@ const App: React.FC = () => {
             // ignore storage errors
           }
           setShowWinterCard(false);
+          setShowThemePlayer(true);
         }}
+      />
+
+      {/* Persistent Floating WRISTORY Theme Song Mini-Player (Free Suno Embed) */}
+      <FloatingThemePlayer
+        lang={lang}
+        isOpen={showThemePlayer}
+        onToggle={() => setShowThemePlayer((prev) => !prev)}
+        onClose={() => setShowThemePlayer(false)}
       />
     </div>
   );
