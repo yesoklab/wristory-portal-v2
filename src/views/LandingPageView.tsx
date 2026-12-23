@@ -97,6 +97,10 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const MUSIC_SUNO_SONG = 'https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf';
   const MUSIC_PAGE_URL = 'https://www.wristory.co.kr/music/index.html';
 
+  // Official Brand Theme Song: WRISTORY (Suno v6-mini · Published · 3:03)
+  const WRISTORY_THEME_EMBED = 'https://suno.com/embed/5e010115-a610-489e-9de3-9c34f79114ff';
+  const WRISTORY_THEME_SHARE = 'https://suno.com/s/gZRB5EXcm2FGPFuc';
+
   // Connected Archive Links
   const PARAGRAPH_URL = 'https://paragraph.com/@wristory-portal-v2';
   const PARAGRAPH_ARCHIVE_02_URL = 'https://paragraph.com/@wristory-portal-v2/[-archive-02]-sitting-on-the-living-room-floor-the';
@@ -1325,6 +1329,46 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               </div>
             </div>
           )}
+
+          {/* Official Brand Theme Track: WRISTORY (Suno v6-mini · 3:03) */}
+          <div className="border-t border-slate-800 bg-slate-950/50 p-5 sm:p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-cyan-300">
+                  <Music size={12} />
+                  <span>{lang === 'ko' ? 'NEW · 공식 브랜드 테마송 · 3:03' : 'NEW · OFFICIAL BRAND THEME · 3:03'}</span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-white tracking-tight">
+                  {lang === 'ko'
+                    ? 'WRISTORY — 공식 테마송 (Folk-Electronic Duet)'
+                    : 'WRISTORY — Official Theme Song (Folk-Electronic Duet)'}
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  {lang === 'ko'
+                    ? '따뜻하고 시네마틱한 포크-일렉트로닉 남녀 듀엣 · yesoklab (Suno Published)'
+                    : 'Warm, hopeful cinematic folk-electronic female & male duet · yesoklab (Suno Published)'}
+                </p>
+              </div>
+              <a
+                href={WRISTORY_THEME_SHARE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 whitespace-nowrap"
+              >
+                <span>{lang === 'ko' ? 'Suno에서 듣기' : 'Listen on Suno'}</span>
+                <ExternalLink size={11} />
+              </a>
+            </div>
+            <div className="rounded-xl overflow-hidden border border-slate-800 bg-[#0b0e14]">
+              <iframe
+                src={WRISTORY_THEME_EMBED}
+                title="WRISTORY — Official Theme Song (Suno)"
+                className="w-full h-[152px] border-0 block"
+                allow="autoplay; encrypted-media"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
