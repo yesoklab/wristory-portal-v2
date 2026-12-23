@@ -72,8 +72,8 @@
    - Live on-chain timepiece mapping decimal time digits `0–9` to Hangul syllables (`공·일·이·삼·사·오·육·칠·팔·구`) in procedural vector glyphs.
    - [Highlight Mint](https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374) · [GIF IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq)
 
-6. **Keepers of the Signal · Don't You Worry, Bitcoin (비트코인 걱정 말아요) — Cypherpunk Choir**
-   - Suno AI original anthem & synchronized looping visual archive ([Dedicated Player](https://www.wristory.co.kr/music/index.html) · [Suno Track](https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf)).
+6. **Keepers of the Signal · Don't You Worry, Bitcoin (비트코인 걱정 말아요) & WRISTORY Official Theme Song — Sound Archive**
+   - Suno AI original anthem & synchronized looping visual archive ([Dedicated Player](https://www.wristory.co.kr/music/index.html) · [Suno Track](https://suno.com/song/3f31bf99-5dea-4816-b60e-68d392207daf)) plus the new **WRISTORY Official Theme Song** (`3:03`, folk-electronic duet — [Listen on Suno](https://suno.com/s/gZRB5EXcm2FGPFuc)).
    - [Loop MP4 IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiej2vvan5n2upjb5hsxkahq5vwggvdua6aydgejanz2hzsowyh7ai) · [Cover PNG IPFS](https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiboz4utjxmfxg6kod3brkehm7o4fvfh6v3fsieh2kodgxngmzxzaq)
 
 7. **Echoes of Harbin: Ahn Jung-geun (1909.10.26) — 1-Bit Pixel Art (Base ERC-721 & Tezos FA2)**
