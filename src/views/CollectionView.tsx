@@ -74,7 +74,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
       url: 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090',
       ctaLabel: t.artworks.sejongNajeon.highlightBtn,
       highlightUrl: 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090',
-      openseaUrl: 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1',
+      openseaUrl: 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/2',
       objktUrl: 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293',
       galleryUrl: 'https://objkt.com/galleries/sovreign',
       isMasterpiece: true,
@@ -376,7 +376,7 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                     rel="noopener noreferrer"
                     className="py-2.5 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-blue-500/30"
                   >
-                    <span>OpenSea (#1)</span>
+                    <span>OpenSea (#2)</span>
                     <ExternalLink size={11} />
                   </a>
                 ) : item.galleryUrl ? (
