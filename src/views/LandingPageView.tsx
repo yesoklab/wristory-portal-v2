@@ -79,7 +79,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const SEJONG_NAJEON_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli';
   const SEJONG_NAJEON_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeifri5hcfj54quxqle5rfaejovwu6swu2mnpfasi3upnzkxuvjgyli';
   const SEJONG_NAJEON_V2_HIGHLIGHT = 'https://highlight.xyz/mint/01a29422-6abd-76aa-a98f-3628cbb94090';
-  const SEJONG_NAJEON_V2_OPENSEA = 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1';
+  const SEJONG_NAJEON_V2_OPENSEA = 'https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/2';
   const SEJONG_NAJEON_V2_BASESCAN = 'https://basescan.org/address/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec';
   const SEJONG_NAJEON_OBJKT = 'https://objkt.com/tokens/KT1FYCpBuouzkRScrs265RsNDJS4PehNm7Bz/293';
   const SEJONG_NAJEON_GALLERY = 'https://objkt.com/galleries/sovreign';
