@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="theme-color" content="#071b24">
+<title>YESOKLAB | WRISTORY — 2026 Winter Greetings</title>
+<meta name="description" content="2026 Year-End Gratitude Card from YesOkLab / WRISTORY — Thank you to the Tezos, Base, and NEAR communities. Merry Christmas & Happy New Year 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YESOKLAB | WRISTORY — Stronger Together (2026 Winter Greetings)">
+<meta property="og:description" content="Warm wishes to the Tezos, Base, and NEAR communities. 1,100+ wallets · 10+ on-chain heritage works. Merry Christmas & Happy New Year 2027.">
+<meta property="og:url" content="https://www.wristory.co.kr/xmas-2026/">
+<meta property="og:image" content="https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihuqcc3qkbpyg6y6thlxhc2qaoec655yrowz6n5wzdswoipxwgs2m">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wakk5252">
+<meta name="twitter:title" content="YESOKLAB | WRISTORY — Stronger Together (2026)">
+<meta name="twitter:description" content="2026 Year-End Gratitude Card to the Tezos, Base, and NEAR communities. Merry Christmas & Happy New Year 2027.">
+<meta name="twitter:image" content="https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeihuqcc3qkbpyg6y6thlxhc2qaoec655yrowz6n5wzdswoipxwgs2m">
+<link rel="icon" type="image/png" href="https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreid77edatmd2n2bizvm5e3cvguzbi34ioi7zh5vsc4uikmwqvch3y4">
+<style>
+  :root {
+    --ink: #f4fbff;
+    --muted: #b8d0d8;
+    --gold: #f5cf79;
+    --teal: #75d8c7;
+    --night: #071b24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 14px;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 5%, rgba(47,112,124,.45), transparent 45%),
+      linear-gradient(145deg, #06151e 0%, #0a2934 52%, #102f38 100%);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  .card {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 860px);
+    padding: clamp(54px, 7vw, 68px) clamp(24px, 6vw, 64px) clamp(36px, 5vw, 56px);
+    border: 1px solid rgba(220,245,246,.34);
+    border-radius: 26px;
+    overflow: hidden;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(5,25,34,.35), rgba(5,25,34,.84)),
+      radial-gradient(ellipse at 50% 100%, rgba(47,122,117,.45), transparent 55%);
+    box-shadow: 0 28px 80px rgba(0,0,0,.48), inset 0 0 50px rgba(191,239,238,.07);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(245,207,121,.42);
+    border-radius: 17px;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .aurora {
+    position: absolute;
+    z-index: -2;
+    width: 120%;
+    height: 55%;
+    left: -10%;
+    top: -16%;
+    background: linear-gradient(110deg, transparent 15%, rgba(89,211,184,.2), rgba(102,172,217,.16), transparent 80%);
+    filter: blur(24px);
+    transform: rotate(-8deg);
+  }
+  .top-bar {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 2;
+  }
+  .lang-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(220,245,246,.25);
+    background: rgba(4,19,26,.65);
+    font: 700 11px/1 Arial, sans-serif;
+  }
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    transition: background .2s ease, color .2s ease;
+  }
+  .lang-switch button.active {
+    background: var(--gold);
+    color: var(--night);
+  }
+  .portal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(245,207,121,.35);
+    background: rgba(4,19,26,.55);
+    color: var(--gold);
+    text-decoration: none;
+    font: 700 11px/1 Arial, sans-serif;
+    letter-spacing: .06em;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .portal-link:hover {
+    background: rgba(245,207,121,.15);
+    border-color: rgba(245,207,121,.7);
+  }
+  .brand {
+    margin-top: 12px;
+    font: 700 clamp(11px, 2vw, 13px)/1.4 Arial, sans-serif;
+    letter-spacing: .24em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+  .rule {
+    width: 76px;
+    height: 1px;
+    margin: 20px auto 24px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .eyebrow {
+    font: 600 clamp(10px, 1.8vw, 12px)/1.5 Arial, sans-serif;
+    letter-spacing: .26em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 14px 0 10px;
+    font-size: clamp(38px, 8vw, 76px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -.04em;
+    text-shadow: 0 4px 28px rgba(0,0,0,.35);
+  }
+  h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .subtitle {
+    margin: 20px auto 0;
+    max-width: 580px;
+    color: #e4f1f2;
+    font: clamp(13px, 2.2vw, 16px)/1.7 Arial, sans-serif;
+  }
+  .milestones {
+    margin: 18px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    font: 600 clamp(11px, 1.8vw, 12px)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--teal);
+    letter-spacing: .06em;
+  }
+  .milestones .dot { color: rgba(245,207,121,.6); }
+  .ornament {
+    margin: 26px auto 22px;
+    color: var(--gold);
+    font-size: 24px;
+    letter-spacing: .45em;
+  }
+  .message {
+    margin: 18px auto 0;
+    max-width: 600px;
+    color: var(--muted);
+    font: clamp(13px, 2vw, 14px)/1.85 Arial, sans-serif;
+  }
+  .actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--night);
+    text-decoration: none;
+    font: 700 13px/1 Arial, sans-serif;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .btn-primary:hover { background: #fae09e; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(220,245,246,.28);
+    background: rgba(4,19,26,.55);
+    color: #d8eef0;
+    text-decoration: none;
+    font: 600 12px/1 Arial, sans-serif;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .btn-secondary:hover { background: rgba(4,19,26,.85); border-color: rgba(245,207,121,.5); }
+  .footer {
+    margin-top: 26px;
+    color: rgba(230,246,247,.72);
+    font: clamp(9px, 1.5vw, 11px)/1.7 Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .snow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .flake {
+    position: absolute;
+    top: -12px;
+    width: var(--s);
+    height: var(--s);
+    left: var(--x);
+    border-radius: 50%;
+    background: rgba(255,255,255,var(--o));
+    box-shadow: 0 0 8px rgba(220,248,255,.35);
+    animation: fall var(--d) linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0,-20px,0); }
+    50% { transform: translate3d(var(--drift),50vh,0); }
+    100% { transform: translate3d(calc(var(--drift) * -.45),115vh,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; opacity: .45; }
+  }
+  @media (max-width: 520px) {
+    .card { border-radius: 20px; padding: 66px 20px 32px; }
+    .card::before { inset: 9px; border-radius: 13px; }
+    .top-bar { top: 18px; left: 18px; right: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="card" aria-label="YESOKLAB 2026 winter greeting card">
+  <div class="aurora"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="btn-ko">KO</button>
+      <button type="button" id="btn-en" class="active">EN</button>
+    </div>
+    <a class="portal-link" href="https://www.wristory.co.kr" rel="noopener">WRISTORY ↗</a>
+  </div>
+
+  <div class="brand">YESOKLAB <span style="color:#f5cf79">|</span> WRISTORY</div>
+  <div class="rule"></div>
+  <div class="eyebrow" id="eyebrow">A 2026 Year of Connection</div>
+  <h1 id="headline">Stronger <span>Together</span></h1>
+  <p class="subtitle" id="subtitle">Warm wishes to the Tezos, Base, and NEAR communities—and to everyone building an open, creative digital heritage future.</p>
+
+  <div class="milestones" id="milestones">
+    <span id="m1">1,100+ Wallets</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span>Tezos · Base · NEAR</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span id="m3">10+ Heritage Works</span>
+  </div>
+
+  <div class="ornament" aria-hidden="true">✧ ❄ ✧</div>
+  <div class="eyebrow" id="season">Merry Christmas &amp; Happy New Year</div>
+  <p class="message" id="message">In 2026, history lived on in pure on-chain code—from Korean heritage and Hunminjeongeum to cryptography and sovereign AI.<br>Thank you for walking this journey with us into 2027.</p>
+
+  <div class="actions">
+    <a class="btn-primary" href="https://www.wristory.co.kr" id="cta-portal">Visit WRISTORY Portal ↗</a>
+    <a class="btn-secondary" href="https://x.com/wakk5252" target="_blank" rel="noopener noreferrer">@wakk5252 (X) ↗</a>
+  </div>
+
+  <div class="footer" id="footer">History on Your Wrist · Digital Heritage · YesOkLab</div>
+</main>
+<script>
+(() => {
+  const layer = document.getElementById('snow');
+  for (let i = 0; i < 95; i++) {
+    const flake = document.createElement('i');
+    flake.className = 'flake';
+    flake.style.setProperty('--x', `${Math.random() * 100}%`);
+    flake.style.setProperty('--s', `${2 + Math.random() * 4}px`);
+    flake.style.setProperty('--o', `${0.35 + Math.random() * 0.6}`);
+    flake.style.setProperty('--d', `${8 + Math.random() * 15}s`);
+    flake.style.setProperty('--delay', `${-Math.random() * 22}s`);
+    flake.style.setProperty('--drift', `${-35 + Math.random() * 70}px`);
+    layer.appendChild(flake);
+  }
+
+  const copy = {
+    en: {
+      eyebrow: 'A 2026 Year of Connection',
+      headline: 'Stronger <span>Together</span>',
+      subtitle: 'Warm wishes to the Tezos, Base, and NEAR communities—and to everyone building an open, creative digital heritage future.',
+      m1: '1,100+ Wallets',
+      m3: '10+ Heritage Works',
+      season: 'Merry Christmas & Happy New Year',
+      message: 'In 2026, history lived on in pure on-chain code—from Korean heritage and Hunminjeongeum to cryptography and sovereign AI.<br>Thank you for walking this journey with us into 2027.',
+      ctaPortal: 'Visit WRISTORY Portal ↗',
+      footer: 'History on Your Wrist · Digital Heritage · YesOkLab'
+    },
+    ko: {
+      eyebrow: '2026년 총평 · 감사의 인사',
+      headline: '함께 빛난 <span>2026</span>',
+      subtitle: 'Tezos · Base · NEAR 커뮤니티와 컬렉터, 창작자, 그리고 열린 디지털 헤리티지의 여정을 함께해 주신 모든 분들께 진심으로 감사드립니다.',
+      m1: '1,100+ 지갑 커뮤니티',
+      m3: '10+ 온체인 헤리티지',
+      season: '메리 크리스마스 & 새해 복 많이 받으세요',
+      message: '독립정신과 훈민정음, 암호학의 역사를 순수 온체인 코드로 기록할 수 있었던 것은 모두 여러분의 믿음과 응원 덕분입니다.<br>다가오는 2027년에도 더 깊은 연결과 새로운 가능성으로 보답하겠습니다.',
+      ctaPortal: 'WRISTORY 포털 방문하기 ↗',
+      footer: 'YesOkLab · WRISTORY Project — 손목 위의 역사 · 디지털 헤리티지'
+    }
+  };
+
+  const btnKo = document.getElementById('btn-ko');
+  const btnEn = document.getElementById('btn-en');
+
+  function setLang(lang) {
+    const t = copy[lang] || copy.en;
+    document.documentElement.lang = lang;
+    document.getElementById('eyebrow').textContent = t.eyebrow;
+    document.getElementById('headline').innerHTML = t.headline;
+    document.getElementById('subtitle').textContent = t.subtitle;
+    document.getElementById('m1').textContent = t.m1;
+    document.getElementById('m3').textContent = t.m3;
+    document.getElementById('season').textContent = t.season;
+    document.getElementById('message').innerHTML = t.message;
+    document.getElementById('cta-portal').textContent = t.ctaPortal;
+    document.getElementById('footer').textContent = t.footer;
+    btnKo.classList.toggle('active', lang === 'ko');
+    btnEn.classList.toggle('active', lang === 'en');
+  }
+
+  btnKo.addEventListener('click', () => setLang('ko'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  const params = new URLSearchParams(window.location.search);
+  setLang(params.get('lang') === 'ko' ? 'ko' : 'en');
+})();
+</script>
+</body>
+</html>
