@@ -32,6 +32,7 @@ import WhitepaperView from './views/WhitepaperView';
 import MigrationPortalView from './views/MigrationPortalView';
 import CollectionView from './views/CollectionView';
 import RegulatoryResearchView from './views/RegulatoryResearchView';
+import WinterGreetingModal from './components/WinterGreetingModal';
 import { getCuratorResponse } from './services/geminiService';
 import { translations, Lang } from './lib/translations';
 
@@ -60,6 +61,10 @@ const App: React.FC = () => {
   const [showMigrationModal, setShowMigrationModal] = useState<boolean>(false);
   const [copiedModalLink, setCopiedModalLink] = useState<boolean>(false);
 
+  // 2026 X-mas / Year-End Gratitude Card Popup State
+  const XMAS_DISMISS_KEY = 'yesoklab_xmas_2026_dismissed';
+  const [showWinterCard, setShowWinterCard] = useState<boolean>(false);
+
   // Official Assets & URLs (Unified Token Logo across Base & Tezos)
   const OFFICIAL_LOGO_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreid77edatmd2n2bizvm5e3cvguzbi34ioi7zh5vsc4uikmwqvch3y4';
   const LOGO_FALLBACK = 'https://ipfs.io/ipfs/bafkreid77edatmd2n2bizvm5e3cvguzbi34ioi7zh5vsc4uikmwqvch3y4';
@@ -84,6 +89,16 @@ const App: React.FC = () => {
 
   useEffect(() => {
     checkApiKeyStatus();
+
+    // Auto-show 2026 X-mas Gratitude Card unless dismissed today
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem(XMAS_DISMISS_KEY) !== today) {
+        setShowWinterCard(true);
+      }
+    } catch {
+      setShowWinterCard(true);
+    }
 
     // Deep Linking: Auto-navigate to Research / Matrix from Naver Blog widget or Medium link
     try {
@@ -207,6 +222,15 @@ const App: React.FC = () => {
             className="text-[#00ffcc] hover:underline font-bold text-[11px] flex items-center gap-0.5 ml-1 whitespace-nowrap"
           >
             {lang === 'ko' ? '전체 컬렉션' : 'All Works'} <ArrowUpRight size={12} />
+          </button>
+          <span aria-hidden="true" className="text-slate-700">|</span>
+          <button
+            type="button"
+            onClick={() => setShowWinterCard(true)}
+            className="text-[#f5cf79] hover:text-[#fae09e] hover:underline font-bold text-[11px] flex items-center gap-1 whitespace-nowrap cursor-pointer"
+          >
+            <span aria-hidden="true">❄</span>
+            <span>{lang === 'ko' ? '2026 감사장' : '2026 Card'}</span>
           </button>
         </div>
 
@@ -531,12 +555,12 @@ const App: React.FC = () => {
               <ExternalLink size={11} />
             </a>
             <a 
-              href="https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/1" 
+              href="https://opensea.io/item/base/0xafef4b99c11630f07fbbe5aff33022f3ca5888ec/2" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-blue-300 border border-blue-500/40 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
             >
-              <span>{lang === 'ko' ? '세종대왕 V2 (OpenSea #1)' : 'King Sejong V2 (OpenSea #1)'}</span>
+              <span>{lang === 'ko' ? '세종대왕 V2 (OpenSea #2)' : 'King Sejong V2 (OpenSea #2)'}</span>
               <ExternalLink size={11} />
             </a>
             <a 
@@ -743,6 +767,21 @@ const App: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* 2026 X-mas / Year-End Gratitude Card Popup */}
+      <WinterGreetingModal
+        isOpen={showWinterCard}
+        lang={lang}
+        onClose={() => setShowWinterCard(false)}
+        onDismissToday={() => {
+          try {
+            localStorage.setItem(XMAS_DISMISS_KEY, new Date().toISOString().slice(0, 10));
+          } catch {
+            // ignore storage errors
+          }
+          setShowWinterCard(false);
+        }}
+      />
     </div>
   );
 };
