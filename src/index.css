@@ -31,3 +31,21 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -24px, 0); }
+  50% { transform: translate3d(var(--drift, 20px), 48vh, 0); }
+  100% { transform: translate3d(calc(var(--drift, 20px) * -0.45), 115vh, 0); }
+}
+
+.xmas-flake {
+  animation: xmas-fall var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake {
+    animation: none;
+    opacity: 0.45;
+  }
+}
+
