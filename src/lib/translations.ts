@@ -166,6 +166,42 @@ export interface TranslationDictionary {
       collectionBtn: string;
       githubBtn: string;
     };
+    yulgokNajeon: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      collectionBtn: string;
+      ipfsBtn: string;
+    };
+    ahnCalligraphy: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      collectionBtn: string;
+      ipfsBtn: string;
+    };
+    ernestBethell: {
+      title: string;
+      subtitle: string;
+      chainBadge: string;
+      quote: string;
+      desc: string;
+      detail1: string;
+      detail2: string;
+      objktBtn: string;
+      collectionBtn: string;
+      ipfsBtn: string;
+    };
   };
   modal: {
     hdView: string;
@@ -214,7 +250,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: '멀티체인 생태계',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: '아카이브 작품',
-      masterpiecesVal: '10대 헤리티지',
+      masterpiecesVal: '13대 헤리티지',
       curation: '아키텍처',
       curationVal: 'Pure On-Chain Code',
       storage: '연재 · 뮤직',
@@ -355,6 +391,42 @@ export const translations: Record<Lang, TranslationDictionary> = {
         liveBtn: '인터랙티브 작품 실행',
         collectionBtn: 'Nobody’s Dog 컬렉션',
         githubBtn: 'GitHub & SHA-256'
+      },
+      yulgokNajeon: {
+        title: '율곡 이이 나전칠기 (Yulgok Yi I in Najeon Lacquer)',
+        subtitle: 'WRISTORY: NAJEON HERITAGE · 성학집요(聖學輯要) 1575 · Tezos FA2 (1/1)',
+        chainBadge: 'Tezos FA2 · WRISTORY: NAJEON HERITAGE (#0 · 1/1)',
+        quote: '"修己治人 — 먼저 자신을 닦은 뒤에 남을 다스린다." (율곡 이이, 1575 「성학집요」)',
+        desc: '조선의 대학자이자 개혁가 율곡 이이(1536–1584)와 1575년 선조에게 올린 제왕학 교과서 「성학집요(聖學輯要)」를 약 14,000개의 자개 조각으로 검은 옻칠 바탕 위에 상감한 인터랙티브 나전칠기 아트워크입니다. 배경에는 修己治人, 聖學輯要, 5편 구성과 「대학」 8조목이 금선·나전 각인으로 새겨져 있으며, 빛의 각도와 모바일 확대·패닝에 따라 살아 숨 쉽니다.',
+        detail1: '구성: 단일 자립 HTML (내장 폰트 · Zero Network) · 약 14,000 나전 조각',
+        detail2: '컬렉션: WRISTORY: NAJEON HERITAGE (#0 · 1/1 · Dec 27, 2026)',
+        objktBtn: 'Objkt (#0 · 1/1) 감상',
+        collectionBtn: 'NAJEON HERITAGE 컬렉션',
+        ipfsBtn: 'GIF IPFS 원본'
+      },
+      ahnCalligraphy: {
+        title: '안중근 — 자신의 유묵으로 그린 초상 (Written in His Own Words)',
+        subtitle: 'WRISTORY: CHARACTERS OF HERITAGE · Tezos FA2 (#3 · 1/1)',
+        chainBadge: 'Tezos FA2 · WRISTORY: CHARACTERS OF HERITAGE (#3 · 1/1)',
+        quote: '"一日不讀書 口中生荊棘 · 爲國獻身 軍人本分 · 見利思義 見危授命 · 忍耐"',
+        desc: '안중근 의사(1879–1910)의 얼굴과 손을 그의 친필 유묵 글씨만으로 그려내고, 1910년 3월 뤼순 감옥에서 남긴 「忍耐」의 붉은 수인(단지 손바닥 도장)으로 봉인한 인터랙티브 아트워크입니다. 확대하여 유묵을 읽고, 터치하면 글자들이 흩어졌다가 다시 초상으로 되돌아옵니다.',
+        detail1: '유묵: 一日不讀書 口中生荊棘 · 爲國獻身 軍人本分 · 見利思義 見危授命 · 忍耐',
+        detail2: '컬렉션: WRISTORY: CHARACTERS OF HERITAGE (#3 · 1/1 · Dec 26, 2026)',
+        objktBtn: 'Objkt (#3 · 1/1) 감상',
+        collectionBtn: 'CHARACTERS OF HERITAGE',
+        ipfsBtn: 'GIF IPFS 원본'
+      },
+      ernestBethell: {
+        title: '대한매일신보 — 어니스트 베델 (Ernest Bethell: Let the Paper Live)',
+        subtitle: 'WRISTORY: CHARACTERS OF HERITAGE · 배설(裵說) 1872–1909 · 비매품 헌정작',
+        chainBadge: 'Tezos FA2 · WRISTORY: CHARACTERS OF HERITAGE (#4 · 1/1 헌정작)',
+        quote: '"나는 죽을지라도 신보는 영생케 하여 한국 동포를 구하라." — 어니스트 베델(裵說)의 유언',
+        desc: '1904년 7월 18일 서울에서 「대한매일신보」를 창간해 일제의 탄압에 맞선 영국 언론인 어니스트 T. 베델(1872–1909)의 초상을 그의 유언 문장으로 빚어낸 헌정 아트워크입니다. 검은 검열 막대를 문질러 지우며 자유언론의 기억을 되살리며, 본 작품은 비매품으로 경제적 권리 일체를 베델기념사업회와 유족에게 헌정합니다.',
+        detail1: '형식: 검열 막대 인터랙션 · 비매품 헌정작 (베델기념사업회 · 유족 헌정)',
+        detail2: '컬렉션: WRISTORY: CHARACTERS OF HERITAGE (#4 · 1/1 · Dec 27, 2026)',
+        objktBtn: 'Objkt (#4 · 1/1) 감상',
+        collectionBtn: 'CHARACTERS OF HERITAGE',
+        ipfsBtn: 'GIF IPFS 원본'
       }
     },
     modal: {
@@ -402,7 +474,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
       chains: 'Multi-Chain',
       chainsVal: 'Base · Tezos · NEAR',
       masterpieces: 'Archived Works',
-      masterpiecesVal: '10 Heritage Works',
+      masterpiecesVal: '13 Heritage Works',
       curation: 'Architecture',
       curationVal: 'Pure On-Chain Code',
       storage: 'Archive & Audio',
@@ -543,6 +615,42 @@ export const translations: Record<Lang, TranslationDictionary> = {
         liveBtn: 'Launch Interactive Work',
         collectionBtn: 'Objkt Collection',
         githubBtn: 'GitHub & SHA-256'
+      },
+      yulgokNajeon: {
+        title: 'Yulgok Yi I in Najeon Lacquer',
+        subtitle: 'WRISTORY: NAJEON HERITAGE · Seonghak Jibyo (1575) · Tezos FA2 (1/1)',
+        chainBadge: 'Tezos FA2 · WRISTORY: NAJEON HERITAGE (#0 · 1/1)',
+        quote: '"修己治人 — Cultivate yourself, then guide others." (Yulgok Yi I, Seonghak Jibyo, 1575)',
+        desc: 'Interactive digital heritage artwork rendering Joseon scholar-statesman Yulgok Yi I (1536–1584) in ~14,000 tiny abalone-style mother-of-pearl pieces set on black lacquer. Behind the portrait, Hanja and English inscriptions trace Seonghak Jibyo (聖學輯要), its five sections, and the eight steps of the Great Learning. Built as one self-contained HTML file with embedded font and zero network requests.',
+        detail1: 'Spec: Single HTML (Embedded Font · Zero Network) · ~14,000 Najeon Shell Pieces',
+        detail2: 'Collection: WRISTORY: NAJEON HERITAGE (#0 · 1/1 · Dec 27, 2026)',
+        objktBtn: 'View on Objkt (#0 · 1/1)',
+        collectionBtn: 'NAJEON HERITAGE',
+        ipfsBtn: 'GIF IPFS Master'
+      },
+      ahnCalligraphy: {
+        title: '安重根 — An Jung-geun: Written in His Own Words',
+        subtitle: 'WRISTORY: CHARACTERS OF HERITAGE · Tezos FA2 (#3 · 1/1)',
+        chainBadge: 'Tezos FA2 · WRISTORY: CHARACTERS OF HERITAGE (#3 · 1/1)',
+        quote: '"The portrait is made of his words, and sealed with his hand." — 忍耐 (1910)',
+        desc: 'Interactive portrait of Korean independence commander An Jung-geun (1879–1910) built entirely from his calligraphy—一日不讀書口中生荊棘, 爲國獻身軍人本分, 見利思義見危授命, and 忍耐—and sealed with the red palm print bearing the mark of his severed ring finger. Zoom to read; touch to scatter the words and watch them return.',
+        detail1: 'Calligraphy: Built from his historic prison & independence calligraphy · Handprint seal',
+        detail2: 'Collection: WRISTORY: CHARACTERS OF HERITAGE (#3 · 1/1 · Dec 26, 2026)',
+        objktBtn: 'View on Objkt (#3 · 1/1)',
+        collectionBtn: 'CHARACTERS OF HERITAGE',
+        ipfsBtn: 'GIF IPFS Master'
+      },
+      ernestBethell: {
+        title: '大韓每日申報 — Ernest Bethell: Let the Paper Live',
+        subtitle: 'WRISTORY: CHARACTERS OF HERITAGE · 1872–1909 · Non-Commercial Tribute',
+        chainBadge: 'Tezos FA2 · WRISTORY: CHARACTERS OF HERITAGE (#4 · 1/1 Tribute)',
+        quote: '"Though I may die, let the paper live forever, and save the Korean people."',
+        desc: 'Portrait of British journalist Ernest T. Bethell (1872–1909), founder of Daehan Maeil Sinbo (Korea Daily News, July 18, 1904), composed from his final words. Rub away the black censorship bars across his portrait. This work is not for sale; all economic rights held by YesOkLab are dedicated to the Bethell Memorial Society and the Bethell family.',
+        detail1: 'Format: Interactive Censorship Rub-Away · Not for Sale (Dedicated Tribute)',
+        detail2: 'Collection: WRISTORY: CHARACTERS OF HERITAGE (#4 · 1/1 · Dec 27, 2026)',
+        objktBtn: 'View on Objkt (#4 · 1/1)',
+        collectionBtn: 'CHARACTERS OF HERITAGE',
+        ipfsBtn: 'GIF IPFS Master'
       }
     },
     modal: {
