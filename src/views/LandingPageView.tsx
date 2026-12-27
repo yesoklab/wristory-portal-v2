@@ -31,6 +31,7 @@ import {
 } from '../lib/metamask';
 import { forceDownloadFile } from '../lib/download';
 import { NearNftExhibitionSection } from '../components/NearNftExhibitionSection';
+import LiveObjktFeed from '../components/LiveObjktFeed';
 
 interface LandingPageViewProps {
   lang: Lang;
@@ -47,9 +48,6 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
 
   const UNISWAP_SWAP_URL = 'https://app.uniswap.org/swap?outputCurrency=0x9DE688b818d1755F4Daf82d25662Da1bBEdd17b7&chain=base';
 
-  // Featured New Mint #1: WRISTORY AI Agent 3D Security Architecture #1
-  const AI_SEC_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
-  const AI_SEC_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeidkwwrjxuxnubkksck3y5bty3b6jk6a42dp7ivmqwa6xtjm5vqrgm';
   const AI_SEC_OBJKT = 'https://objkt.com/tokens/KT1A687BCmwpCLmzFWMRbKKwQGoqZzrgx97y/16';
   const AI_SEC_NEAR = 'https://nearblocks.io/nft-tokens/nft2.wristory.near';
   const AI_SEC_3D_URL = 'https://www.wristory.co.kr/near-security/index.html?token_id=1&hash=0x1443a9f8c2d7e60b112233445566778899aabbccddeeff001122334455667788';
@@ -58,9 +56,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const BUSTERS_TOKEN_EXPLORER = 'https://nearblocks.io/token/busters2.wristory.near';
   const NEAR_CONTRACTS_REPO = 'https://github.com/yesoklab/wristory-near-contracts';
 
-  // Featured New Mint #2 (NEAR #2): Bitcoin's Sacred Geometry — secp256k1 #2
-  const SECP256K1_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4';
-  const SECP256K1_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeifwwbfzd62cyphlg4jm7jh6e4qwbuachylzbiwqka32odjjw4ufz4';
+  // Featured Archive (NEAR #2): Bitcoin's Sacred Geometry — secp256k1 #2
   const SECP256K1_LIVE_URL = 'https://ipfs.filebase.io/ipfs/bafkreic5o7psk7ctfp5conusxz7biz6zjzyrpv4umll2jbqpkbk5rho4um?token_id=2&hash=0x7b9e4a1f2c8d3065aa11bb22cc33dd44ee55ff6677889900aabbccddeeff1443';
   const SECP256K1_ZIP_URL = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafkreifswperexy65hfd4gl2b5yq6ay7a263rybl4qe6bxjkhywsdemucy';
   const SECP256K1_EXPLORER = 'https://explorer.near.org/transactions/q8DYmgYUtcozs9fEqqYYcbWZDGTruYmQqiAH4LmmF3';
@@ -85,10 +81,22 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const SEJONG_NAJEON_GALLERY = 'https://objkt.com/galleries/sovreign';
   const SEJONG_NAJEON_EXHIBITION = 'https://objkt.com/exhibitions/permanent-collection-31549765';
 
-  // Featured New Mint #3: HANGUL CLOCK (1446)
-  const HANGUL_CLOCK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
-  const HANGUL_CLOCK_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq';
-  const HANGUL_CLOCK_HIGHLIGHT = 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374';
+  // Featured New Mint #1 (WRISTORY: NAJEON HERITAGE): Yulgok Yi I in Najeon Lacquer
+  const YULGOK_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeic6l6l55fgeqmheoeujdxnnl3e32kmjhzqicgw4pl3xxuikcrujbi';
+  const YULGOK_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeic6l6l55fgeqmheoeujdxnnl3e32kmjhzqicgw4pl3xxuikcrujbi';
+  const YULGOK_OBJKT = 'https://objkt.com/tokens/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq/0';
+  const YULGOK_COLLECTION = 'https://objkt.com/collections/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq';
+
+  // Featured New Mint #2 (WRISTORY: CHARACTERS OF HERITAGE): An Jung-geun Calligraphy Portrait
+  const AHN_CAL_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeie6jlupjxfkkl2qn5x72ouz7q6lrhw7bc2ogk4uxmpvff5i4ppcwq';
+  const AHN_CAL_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeie6jlupjxfkkl2qn5x72ouz7q6lrhw7bc2ogk4uxmpvff5i4ppcwq';
+  const AHN_CAL_OBJKT = 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/3';
+  const CHARACTERS_COLLECTION = 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE';
+
+  // Featured New Mint #3 (WRISTORY: CHARACTERS OF HERITAGE): Ernest Bethell (Daehan Maeil Sinbo)
+  const BETHELL_GIF = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeid4h7nf4vbejr3yv2xy26wnt3dyoetfl24bw2csfoft674uiocqga';
+  const BETHELL_GIF_FALLBACK = 'https://ipfs.io/ipfs/bafybeid4h7nf4vbejr3yv2xy26wnt3dyoetfl24bw2csfoft674uiocqga';
+  const BETHELL_OBJKT = 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/4';
 
   // Cypherpunk Choir Music Stage: Keepers of the Signal (Don't You Worry, Bitcoin)
   const MUSIC_VIDEO_IPFS = 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeiej2vvan5n2upjb5hsxkahq5vwggvdua6aydgejanz2hzsowyh7ai';
@@ -111,6 +119,38 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
 
   // Prior Curated Collections (Direct Marketplace Index)
   const archiveCollections = [
+    {
+      id: 'secp256k1',
+      chain: 'NEAR Mainnet',
+      title: lang === 'ko' ? "비트코인의 신성 기하학 — secp256k1 #2" : "Bitcoin's Sacred Geometry — secp256k1 #2",
+      spec: lang === 'ko' ? '타원곡선 y² = x³ + 7 · 실시간 스칼라 점 덧셈 (Q = 12P) · 1/1' : 'Elliptic Curve y² = x³ + 7 · Point Addition Q = 12P · 1/1',
+      links: [
+        { label: 'Launch Live', url: SECP256K1_LIVE_URL },
+        { label: 'NEAR TX', url: SECP256K1_EXPLORER },
+        { label: 'Archive ZIP', url: SECP256K1_ZIP_URL }
+      ]
+    },
+    {
+      id: 'ai-security',
+      chain: 'Tezos · NEAR',
+      title: lang === 'ko' ? 'WRISTORY AI Agent 3D Security Architecture #1' : 'WRISTORY AI Agent 3D Security Architecture #1',
+      spec: lang === 'ko' ? 'SOVEREIGN INTENT — 3D WebGL Zero-Trust 보안 파이프라인' : 'SOVEREIGN INTENT — 3D WebGL Zero-Trust Pipeline',
+      links: [
+        { label: '3D WebGL', url: AI_SEC_3D_URL },
+        { label: 'Objkt (#16)', url: AI_SEC_OBJKT },
+        { label: 'NEAR NFT', url: AI_SEC_NEAR }
+      ]
+    },
+    {
+      id: 'hangul-clock',
+      chain: 'Base ERC-721',
+      title: 'HANGUL CLOCK (1446)',
+      spec: lang === 'ko' ? '1446 훈민정음 6음절 라이브 제너러티브 시계 · Highlight' : '1446 Hunminjeongeum Six-Syllable Live Timepiece',
+      links: [
+        { label: 'Highlight Mint', url: 'https://highlight.xyz/mint/01a255ee-238e-70ff-bc08-7e3be1f70374' },
+        { label: 'GIF IPFS', url: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeih2onvakpdguscvaufzlevehdymnr3eodyzkdmnpwdovca4vra3lq' }
+      ]
+    },
     {
       id: 'ahn',
       chain: 'Base · Tezos',
@@ -216,7 +256,7 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   const [copiedContract, setCopiedContract] = useState<boolean>(false);
 
   // Spotlight Switcher & Collapsed-by-Default Disclosures
-  const [selectedMintTab, setSelectedMintTab] = useState<'NOBODYS_DOG' | 'SEJONG_NAJEON' | 'SECP256K1' | 'AI_SECURITY' | 'HANGUL_CLOCK'>('NOBODYS_DOG');
+  const [selectedMintTab, setSelectedMintTab] = useState<'YULGOK_NAJEON' | 'AHN_CALLIGRAPHY' | 'ERNEST_BETHELL' | 'NOBODYS_DOG' | 'SEJONG_NAJEON'>('YULGOK_NAJEON');
   const [isLyricsOpen, setIsLyricsOpen] = useState<boolean>(false);
   const [isTokenSpecsOpen, setIsTokenSpecsOpen] = useState<boolean>(false);
   const [isVerificationOpen, setIsVerificationOpen] = useState<boolean>(false);
@@ -277,153 +317,81 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-20">
-      {/* 1. Hero Section: Minimal & Technical */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 text-center">
-        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 sm:p-10 space-y-6">
-          <div className="relative w-full max-w-3xl mx-auto rounded-xl overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/5] min-h-[120px] sm:min-h-[160px]">
-            <img
-              src={PROJECT_BANNER_URL}
-              alt="WRISTORY Official Project Banner"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = PROJECT_BANNER_FALLBACK;
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-          </div>
-
-          <div className="space-y-2.5 max-w-3xl mx-auto">
-            <p className="text-xs font-mono text-cyan-300 tracking-wide">
-              {t.hero.tagline}
-            </p>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight [text-wrap:balance]">
-              {t.hero.title}
-            </h1>
-            <p className="text-sm sm:text-lg font-semibold text-slate-200">
-              {t.hero.subtitle}
-            </p>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl mx-auto">
-              {t.hero.description}
-            </p>
-          </div>
-
-          {/* Technical Spec Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-b border-slate-800/80 py-4 text-center max-w-4xl mx-auto tabular-nums">
-            <div>
-              <p className="text-[11px] text-slate-400 font-medium">{t.metrics.chains}</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-100 mt-0.5 font-mono">{t.metrics.chainsVal}</p>
-            </div>
-            <div className="sm:border-l border-slate-800/80">
-              <p className="text-[11px] text-slate-400 font-medium">{t.metrics.masterpieces}</p>
-              <p className="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 font-mono">{t.metrics.masterpiecesVal}</p>
-            </div>
-            <div className="sm:border-l border-slate-800/80">
-              <p className="text-[11px] text-slate-400 font-medium">{t.metrics.curation}</p>
-              <p className="text-xs sm:text-sm font-bold text-cyan-300 mt-0.5 font-mono">{t.metrics.curationVal}</p>
-            </div>
-            <div className="sm:border-l border-slate-800/80">
-              <p className="text-[11px] text-slate-400 font-medium">{t.metrics.storage}</p>
-              <p className="text-xs sm:text-sm font-bold text-slate-100 mt-0.5 font-mono">{t.metrics.storageVal}</p>
-            </div>
-          </div>
-
-          {/* Primary & Secondary Action */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#latest-mint"
-              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
-            >
-              <Sparkles size={14} className="text-amber-300" />
-              <span>{t.hero.exploreMasterpieces}</span>
-            </a>
-            <a
-              href={PARAGRAPH_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs sm:text-sm font-bold transition-colors border border-slate-700 flex items-center gap-2 whitespace-nowrap shrink-0"
-            >
-              <BookOpen size={14} className="text-cyan-400" />
-              <span>{t.hero.viewOpenSea}</span>
-              <ExternalLink size={12} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Latest Minting Spotlight (Focused Switcher: AI Agent 3D Security #1 & HANGUL CLOCK 1446) */}
-      <section id="latest-mint" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-24">
+    <div className="space-y-10 sm:space-y-14 pb-20">
+      {/* 1. Latest Minting Spotlight — Immediately Visible Above the Fold */}
+      <section id="latest-mint" className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-5 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-800 pb-4">
           <div className="text-left space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
               <span>{t.dualSection.badge}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-slate-400">Dec 2026</span>
+              <span className="text-emerald-300">Dec 26–27, 2026</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              {t.dualSection.title}
-            </h2>
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              {lang === 'ko' ? '최신 민팅 스포트라이트 · Objkt 실시간 연동' : 'Latest On-Chain Mints · Live on Objkt'}
+            </h1>
             <p className="text-xs sm:text-sm text-slate-400">
-              {t.dualSection.subtitle}
+              {lang === 'ko'
+                ? '율곡 이이 나전칠기, 안중근 유묵 초상, 어니스트 베델 헌정작을 최상단에 배치했으며 아래에서 Objkt 신설 컬렉션·신작이 자동 업데이트됩니다.'
+                : 'Yulgok Yi I, An Jung-geun, and Ernest Bethell lead the portal above the fold, followed by automatic live Objkt collection & mint sync.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
             <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
               <button
                 type="button"
-                onClick={() => setSelectedMintTab('NOBODYS_DOG')}
+                onClick={() => setSelectedMintTab('YULGOK_NAJEON')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  selectedMintTab === 'NOBODYS_DOG'
+                  selectedMintTab === 'YULGOK_NAJEON'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                01 · Yulgok Yi I
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('AHN_CALLIGRAPHY')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'AHN_CALLIGRAPHY'
                     ? 'bg-cyan-400 text-slate-950'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                01 · Nobody’s Dog (1/1)
+                02 · An Jung-geun
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('ERNEST_BETHELL')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'ERNEST_BETHELL'
+                    ? 'bg-rose-500 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                03 · Ernest Bethell
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedMintTab('NOBODYS_DOG')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedMintTab === 'NOBODYS_DOG'
+                    ? 'bg-emerald-500 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                04 · Nobody’s Dog
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedMintTab('SEJONG_NAJEON')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   selectedMintTab === 'SEJONG_NAJEON'
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                02 · King Sejong V2 (Base)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedMintTab('SECP256K1')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  selectedMintTab === 'SECP256K1'
-                    ? 'bg-cyan-500 text-slate-950'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                03 · secp256k1 #2 (NEAR)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedMintTab('AI_SECURITY')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  selectedMintTab === 'AI_SECURITY'
                     ? 'bg-blue-600 text-white'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                04 · AI Security #1
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedMintTab('HANGUL_CLOCK')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  selectedMintTab === 'HANGUL_CLOCK'
-                    ? 'bg-emerald-600 text-white'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                05 · HANGUL CLOCK (1446)
+                05 · King Sejong V2
               </button>
             </div>
             <button
@@ -431,14 +399,380 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               className="text-xs font-bold text-cyan-300 hover:text-cyan-200 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ml-1"
             >
               <Layers size={13} />
-              <span>{lang === 'ko' ? '전체 아카이브 (10작품)' : 'Full Archive (10 Works)'}</span>
+              <span>{lang === 'ko' ? '전체 아카이브 (13작품)' : 'Full Archive (13 Works)'}</span>
               <ArrowUpRight size={13} />
             </button>
           </div>
         </div>
 
         {/* Focused Showcase: Selected New Mint */}
-        {selectedMintTab === 'NOBODYS_DOG' ? (
+        {selectedMintTab === 'YULGOK_NAJEON' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-amber-500/40 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'yulgokNajeon',
+                    t.artworks.yulgokNajeon.title,
+                    t.artworks.yulgokNajeon.subtitle,
+                    YULGOK_GIF,
+                    YULGOK_GIF_FALLBACK,
+                    t.artworks.yulgokNajeon.objktBtn,
+                    YULGOK_OBJKT
+                  )}
+                  className="relative aspect-[16/11] w-full rounded-xl bg-black overflow-hidden border border-amber-500/35 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={YULGOK_GIF}
+                    alt={t.artworks.yulgokNajeon.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = YULGOK_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-amber-300">NAJEON HERITAGE · ~14,000 SHELLS · 1575</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-amber-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-amber-300 font-semibold">WRISTORY: NAJEON HERITAGE</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">Tezos FA2 #0 (1 / 1)</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-cyan-300 font-semibold">Dec 27, 2026</span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.yulgokNajeon.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.yulgokNajeon.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-amber-500/25 p-4 rounded-xl text-xs sm:text-sm text-amber-200/95 italic leading-relaxed">
+                    {t.artworks.yulgokNajeon.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.yulgokNajeon.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.yulgokNajeon.detail1}</div>
+                    <div className="truncate">{t.artworks.yulgokNajeon.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={YULGOK_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.yulgokNajeon.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={YULGOK_COLLECTION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.yulgokNajeon.collectionBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={YULGOK_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.yulgokNajeon.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'yulgokNajeon',
+                        t.artworks.yulgokNajeon.title,
+                        t.artworks.yulgokNajeon.subtitle,
+                        YULGOK_GIF,
+                        YULGOK_GIF_FALLBACK,
+                        t.artworks.yulgokNajeon.objktBtn,
+                        YULGOK_OBJKT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-amber-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'AHN_CALLIGRAPHY' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-cyan-500/40 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'ahnCalligraphy',
+                    t.artworks.ahnCalligraphy.title,
+                    t.artworks.ahnCalligraphy.subtitle,
+                    AHN_CAL_GIF,
+                    AHN_CAL_GIF_FALLBACK,
+                    t.artworks.ahnCalligraphy.objktBtn,
+                    AHN_CAL_OBJKT
+                  )}
+                  className="relative aspect-[16/11] w-full rounded-xl bg-black overflow-hidden border border-cyan-500/35 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={AHN_CAL_GIF}
+                    alt={t.artworks.ahnCalligraphy.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = AHN_CAL_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-cyan-300">CHARACTERS OF HERITAGE · CALLIGRAPHY · 1910</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-cyan-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-cyan-300 font-semibold">WRISTORY: CHARACTERS OF HERITAGE</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">Tezos FA2 #3 (1 / 1)</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300 font-semibold">Dec 26, 2026</span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.ahnCalligraphy.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.ahnCalligraphy.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-cyan-500/25 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
+                    {t.artworks.ahnCalligraphy.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.ahnCalligraphy.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.ahnCalligraphy.detail1}</div>
+                    <div className="truncate">{t.artworks.ahnCalligraphy.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={AHN_CAL_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.ahnCalligraphy.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={CHARACTERS_COLLECTION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.ahnCalligraphy.collectionBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={AHN_CAL_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.ahnCalligraphy.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'ahnCalligraphy',
+                        t.artworks.ahnCalligraphy.title,
+                        t.artworks.ahnCalligraphy.subtitle,
+                        AHN_CAL_GIF,
+                        AHN_CAL_GIF_FALLBACK,
+                        t.artworks.ahnCalligraphy.objktBtn,
+                        AHN_CAL_OBJKT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-cyan-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'ERNEST_BETHELL' ? (
+          <article className="rounded-2xl bg-slate-900/80 border border-rose-500/40 p-5 sm:p-8 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+                <div
+                  onClick={() => openLightbox(
+                    'ernestBethell',
+                    t.artworks.ernestBethell.title,
+                    t.artworks.ernestBethell.subtitle,
+                    BETHELL_GIF,
+                    BETHELL_GIF_FALLBACK,
+                    t.artworks.ernestBethell.objktBtn,
+                    BETHELL_OBJKT
+                  )}
+                  className="relative aspect-[16/11] w-full rounded-xl bg-black overflow-hidden border border-rose-500/35 cursor-pointer group"
+                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
+                >
+                  <img
+                    src={BETHELL_GIF}
+                    alt={t.artworks.ernestBethell.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain bg-black"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = BETHELL_GIF_FALLBACK;
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
+                    <span className="font-mono text-rose-300">DAEHAN MAEIL SINBO · 1904 · TRIBUTE 1/1</span>
+                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
+                      <Maximize2 size={12} className="text-rose-400" />
+                      <span>HD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-rose-300 font-semibold">NOT FOR SALE · DEDICATED TRIBUTE</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-emerald-300 font-semibold">Tezos FA2 #4 (1 / 1)</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300 font-semibold">Dec 27, 2026</span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                      {t.artworks.ernestBethell.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
+                      {t.artworks.ernestBethell.subtitle}
+                    </p>
+                  </div>
+
+                  <blockquote className="bg-slate-950/70 border border-rose-500/25 p-4 rounded-xl text-xs sm:text-sm text-rose-200/95 italic leading-relaxed">
+                    {t.artworks.ernestBethell.quote}
+                  </blockquote>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {t.artworks.ernestBethell.desc}
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
+                    <div className="truncate">{t.artworks.ernestBethell.detail1}</div>
+                    <div className="truncate">{t.artworks.ernestBethell.detail2}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={BETHELL_OBJKT}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-rose-500 hover:bg-rose-400 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.artworks.ernestBethell.objktBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={CHARACTERS_COLLECTION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-rose-300 border border-rose-500/35 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      <span>{t.artworks.ernestBethell.collectionBtn}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <a
+                      href={BETHELL_GIF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
+                    >
+                      <span>{t.artworks.ernestBethell.ipfsBtn}</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    <button
+                      onClick={() => openLightbox(
+                        'ernestBethell',
+                        t.artworks.ernestBethell.title,
+                        t.artworks.ernestBethell.subtitle,
+                        BETHELL_GIF,
+                        BETHELL_GIF_FALLBACK,
+                        t.artworks.ernestBethell.objktBtn,
+                        BETHELL_OBJKT
+                      )}
+                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Maximize2 size={11} className="text-rose-400" />
+                      <span>{t.modal.hdView}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : selectedMintTab === 'NOBODYS_DOG' ? (
           <article className="rounded-2xl bg-slate-900/80 border border-cyan-500/35 p-5 sm:p-8 text-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between gap-3">
@@ -750,387 +1084,87 @@ const LandingPageView: React.FC<LandingPageViewProps> = ({ lang, onNavigate }) =
               </div>
             </div>
           </article>
-        ) : selectedMintTab === 'SECP256K1' ? (
-          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
-                <div
-                  onClick={() => openLightbox(
-                    'secp256k1',
-                    t.artworks.secp256k1.title,
-                    t.artworks.secp256k1.subtitle,
-                    SECP256K1_GIF,
-                    SECP256K1_GIF_FALLBACK,
-                    t.artworks.secp256k1.liveBtn,
-                    SECP256K1_LIVE_URL
-                  )}
-                  className="relative aspect-[16/9] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
-                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
-                >
-                  <img
-                    src={SECP256K1_GIF}
-                    alt={t.artworks.secp256k1.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain bg-black"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = SECP256K1_GIF_FALLBACK;
-                    }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
-                    <span className="font-mono text-cyan-300">SECP256K1 · y² = x³ + 7 · Q = 12P</span>
-                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
-                      <Maximize2 size={12} className="text-amber-400" />
-                      <span>HD</span>
-                    </span>
-                  </div>
+        ) : null}
+
+        {/* Live Objkt Auto-Sync (Collections & Newly Minted Artworks) */}
+        <LiveObjktFeed lang={lang} />
+
+        {/* Compact WRISTORY Identity & Multi-Chain Metrics Strip (below live artworks) */}
+        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-5 sm:p-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-5 relative aspect-[16/9] rounded-xl overflow-hidden bg-black border border-slate-800">
+              <img
+                src={PROJECT_BANNER_URL}
+                alt="WRISTORY Multi-Chain Portal Banner"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = PROJECT_BANNER_FALLBACK;
+                }}
+              />
+            </div>
+            <div className="lg:col-span-7 text-left space-y-4">
+              <div className="space-y-1.5">
+                <div className="text-xs font-mono text-amber-300 font-semibold">
+                  {t.hero.tagline}
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  {t.hero.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {t.hero.subtitle}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left font-mono">
+                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                  <div className="text-[11px] text-slate-400">On-Chain</div>
+                  <div className="text-xs sm:text-sm font-bold text-amber-300">Base · Tezos · NEAR</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                  <div className="text-[11px] text-slate-400">Curated</div>
+                  <div className="text-xs sm:text-sm font-bold text-white">13+ Works</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                  <div className="text-[11px] text-slate-400">Objkt Sync</div>
+                  <div className="text-xs sm:text-sm font-bold text-emerald-300">Auto Live</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                  <div className="text-[11px] text-slate-400">Archive</div>
+                  <div className="text-xs sm:text-sm font-bold text-cyan-300">IPFS Pinata</div>
                 </div>
               </div>
-
-              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                    <span className="text-cyan-300 font-semibold">NEAR Protocol · Token #2</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-emerald-300 font-semibold">nft2.wristory.near (1 / 1)</span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-                      {t.artworks.secp256k1.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                      {t.artworks.secp256k1.subtitle}
-                    </p>
-                  </div>
-
-                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
-                    {t.artworks.secp256k1.quote}
-                  </blockquote>
-
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {t.artworks.secp256k1.desc}
-                  </p>
-
-                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
-                    <div className="truncate">{t.artworks.secp256k1.detail1}</div>
-                    <div className="truncate">{t.artworks.secp256k1.detail2}</div>
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 pt-4 border-t border-slate-800">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <a
-                      href={SECP256K1_LIVE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <Sparkles size={14} />
-                      <span>{t.artworks.secp256k1.liveBtn}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                    <a
-                      href={SECP256K1_EXPLORER}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <span>{t.artworks.secp256k1.explorerBtn}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <a
-                      href={SECP256K1_GIF}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
-                    >
-                      <span>{t.artworks.secp256k1.ipfsBtn}</span>
-                      <ExternalLink size={11} />
-                    </a>
-                    <a
-                      href={SECP256K1_ZIP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
-                    >
-                      <span>{t.artworks.secp256k1.zipBtn}</span>
-                      <ExternalLink size={11} />
-                    </a>
-                    <button
-                      onClick={() => openLightbox(
-                        'secp256k1',
-                        t.artworks.secp256k1.title,
-                        t.artworks.secp256k1.subtitle,
-                        SECP256K1_GIF,
-                        SECP256K1_GIF_FALLBACK,
-                        t.artworks.secp256k1.liveBtn,
-                        SECP256K1_LIVE_URL
-                      )}
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Maximize2 size={11} className="text-amber-400" />
-                      <span>{t.modal.hdView}</span>
-                    </button>
-                  </div>
-                </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('COLLECTIONS')}
+                  className="py-2 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Layers size={13} className="text-cyan-300" />
+                  <span>{lang === 'ko' ? '전체 아카이브 열기' : 'Browse Archive'}</span>
+                </button>
+                <a
+                  href={WRISTORY_THEME_SHARE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2 px-4 rounded-lg bg-amber-950/50 hover:bg-amber-900/60 border border-amber-500/40 text-xs font-bold text-amber-200 flex items-center gap-1.5 transition-colors"
+                >
+                  <Music size={13} />
+                  <span>{lang === 'ko' ? 'WRISTORY 로고 송' : 'WRISTORY Theme Song'}</span>
+                  <ExternalLink size={11} />
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ExternalLink size={11} />
+                </a>
               </div>
             </div>
-          </article>
-        ) : selectedMintTab === 'AI_SECURITY' ? (
-          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-between gap-3">
-                <div
-                  onClick={() => openLightbox(
-                    'aiSecurity',
-                    t.artworks.aiSecurity.title,
-                    t.artworks.aiSecurity.subtitle,
-                    AI_SEC_GIF,
-                    AI_SEC_GIF_FALLBACK,
-                    t.artworks.aiSecurity.objktBtn,
-                    AI_SEC_OBJKT
-                  )}
-                  className="relative aspect-[16/9] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
-                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
-                >
-                  <img
-                    src={AI_SEC_GIF}
-                    alt={t.artworks.aiSecurity.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain bg-black"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = AI_SEC_GIF_FALLBACK;
-                    }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
-                    <span className="font-mono text-cyan-300">3D WEBGL · SESSION KEY → TEE → MPC → CHAIN</span>
-                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
-                      <Maximize2 size={12} className="text-amber-400" />
-                      <span>HD</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                    <span className="text-amber-300 font-semibold">Tezos Objkt (#16 · 45 Eds)</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-emerald-300 font-semibold">NEAR NFT (nft2.wristory.near)</span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-                      {t.artworks.aiSecurity.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                      {t.artworks.aiSecurity.subtitle}
-                    </p>
-                  </div>
-
-                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-cyan-200/95 italic leading-relaxed">
-                    {t.artworks.aiSecurity.quote}
-                  </blockquote>
-
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {t.artworks.aiSecurity.desc}
-                  </p>
-
-                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
-                    <div className="truncate">{t.artworks.aiSecurity.detail1}</div>
-                    <div className="truncate">{t.artworks.aiSecurity.detail2}</div>
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 pt-4 border-t border-slate-800">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <a
-                      href={AI_SEC_OBJKT}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <Sparkles size={14} className="text-yellow-200" />
-                      <span>{t.artworks.aiSecurity.objktBtn}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                    <a
-                      href={AI_SEC_NEAR}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <span>{t.artworks.aiSecurity.nearBtn}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <a
-                      href={AI_SEC_GIF}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5"
-                    >
-                      <span>{t.artworks.aiSecurity.ipfsBtn}</span>
-                      <ExternalLink size={11} />
-                    </a>
-                    <a
-                      href={AI_SEC_3D_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3.5 bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-200 rounded-lg font-semibold transition-colors border border-cyan-500/40 flex items-center gap-1.5"
-                    >
-                      <span>Interactive 3D WebGL</span>
-                      <ExternalLink size={11} />
-                    </a>
-                    <a
-                      href={BUSTERS_SWAP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3.5 bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-200 rounded-lg font-semibold transition-colors border border-emerald-500/40 flex items-center gap-1.5"
-                    >
-                      <span>Swap $BUSTERS v2 (RHEA)</span>
-                      <ExternalLink size={11} />
-                    </a>
-                    <button
-                      onClick={() => openLightbox(
-                        'aiSecurity',
-                        t.artworks.aiSecurity.title,
-                        t.artworks.aiSecurity.subtitle,
-                        AI_SEC_GIF,
-                        AI_SEC_GIF_FALLBACK,
-                        t.artworks.aiSecurity.objktBtn,
-                        AI_SEC_OBJKT
-                      )}
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Maximize2 size={11} className="text-amber-400" />
-                      <span>{t.modal.hdView}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        ) : (
-          <article className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-              <div className="lg:col-span-5 flex flex-col justify-between gap-3">
-                <div
-                  onClick={() => openLightbox(
-                    'hangulClock',
-                    t.artworks.hangulClock.title,
-                    t.artworks.hangulClock.subtitle,
-                    HANGUL_CLOCK_GIF,
-                    HANGUL_CLOCK_GIF_FALLBACK,
-                    t.artworks.hangulClock.mintBtn,
-                    HANGUL_CLOCK_HIGHLIGHT
-                  )}
-                  className="relative aspect-[9/16] max-h-[480px] w-full rounded-xl bg-black overflow-hidden border border-slate-800 cursor-pointer group"
-                  title={lang === 'ko' ? '클릭하여 확대 보기' : 'Click to inspect in HD'}
-                >
-                  <img
-                    src={HANGUL_CLOCK_GIF}
-                    alt={t.artworks.hangulClock.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain bg-black"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = HANGUL_CLOCK_GIF_FALLBACK;
-                    }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-xs">
-                    <span className="font-mono text-amber-200">1446 HUNMINJEONGEUM · LIVE TIMEPIECE</span>
-                    <span className="inline-flex items-center gap-1 text-white font-semibold bg-black/70 px-2.5 py-1 rounded-md border border-white/15">
-                      <Maximize2 size={12} className="text-amber-400" />
-                      <span>HD</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                    <span className="text-emerald-300 font-semibold">Base ERC-721</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-amber-300 font-semibold">Highlight Official Drop</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Live Vector Clock</span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-                      {t.artworks.hangulClock.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                      {t.artworks.hangulClock.subtitle}
-                    </p>
-                  </div>
-
-                  <blockquote className="bg-slate-950/70 border border-slate-800 p-4 rounded-xl text-xs sm:text-sm text-amber-200/95 italic leading-relaxed">
-                    {t.artworks.hangulClock.quote}
-                  </blockquote>
-
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {t.artworks.hangulClock.desc}
-                  </p>
-
-                  <div className="grid grid-cols-1 gap-2 text-xs font-mono text-slate-300 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 tabular-nums">
-                    <div className="truncate">{t.artworks.hangulClock.detail1}</div>
-                    <div className="truncate">{t.artworks.hangulClock.detail2}</div>
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 pt-4 border-t border-slate-800">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <a
-                      href={HANGUL_CLOCK_HIGHLIGHT}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <Sparkles size={14} className="text-amber-300" />
-                      <span>{t.artworks.hangulClock.mintBtn}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                    <a
-                      href={HANGUL_CLOCK_GIF}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs sm:text-sm font-bold transition-colors border border-slate-700 flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <span>{t.artworks.hangulClock.ipfsBtn}</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <button
-                      onClick={() => openLightbox(
-                        'hangulClock',
-                        t.artworks.hangulClock.title,
-                        t.artworks.hangulClock.subtitle,
-                        HANGUL_CLOCK_GIF,
-                        HANGUL_CLOCK_GIF_FALLBACK,
-                        t.artworks.hangulClock.mintBtn,
-                        HANGUL_CLOCK_HIGHLIGHT
-                      )}
-                      className="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold transition-colors border border-slate-700 flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Maximize2 size={11} className="text-amber-400" />
-                      <span>{t.modal.hdView}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        )}
+          </div>
+        </div>
 
         {/* NEAR Protocol Interactive NFT Exhibition (Token #2 secp256k1 & Token #1 AI Security) */}
         <NearNftExhibitionSection lang={lang} />
