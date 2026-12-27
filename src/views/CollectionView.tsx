@@ -41,6 +41,60 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
 
   const curatedMasterpieces: CollectionItem[] = [
     {
+      id: 'yulgok-yi-i-najeon-lacquer',
+      name: t.artworks.yulgokNajeon.title,
+      chain: 'TEZOS',
+      price: 'WRISTORY: NAJEON HERITAGE · 1/1',
+      count: 'Tezos FA2 · #0',
+      editionBadge: lang === 'ko' ? '최신 민팅 · 율곡 이이 나전칠기 (1/1)' : 'Latest Mint · Yulgok Yi I Najeon (1/1)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeic6l6l55fgeqmheoeujdxnnl3e32kmjhzqicgw4pl3xxuikcrujbi',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeic6l6l55fgeqmheoeujdxnnl3e32kmjhzqicgw4pl3xxuikcrujbi',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeic6l6l55fgeqmheoeujdxnnl3e32kmjhzqicgw4pl3xxuikcrujbi',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq/0',
+      ctaLabel: t.artworks.yulgokNajeon.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq/0',
+      galleryUrl: 'https://objkt.com/collections/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq',
+      isMasterpiece: true,
+      desc: t.artworks.yulgokNajeon.desc
+    },
+    {
+      id: 'an-jung-geun-calligraphy-portrait',
+      name: t.artworks.ahnCalligraphy.title,
+      chain: 'TEZOS',
+      price: 'CHARACTERS OF HERITAGE · 1/1',
+      count: 'Tezos FA2 · #3',
+      editionBadge: lang === 'ko' ? '신규 민팅 · 안중근 유묵 초상 (1/1)' : 'New Mint · An Jung-geun Calligraphy (1/1)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeie6jlupjxfkkl2qn5x72ouz7q6lrhw7bc2ogk4uxmpvff5i4ppcwq',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeie6jlupjxfkkl2qn5x72ouz7q6lrhw7bc2ogk4uxmpvff5i4ppcwq',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeie6jlupjxfkkl2qn5x72ouz7q6lrhw7bc2ogk4uxmpvff5i4ppcwq',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/3',
+      ctaLabel: t.artworks.ahnCalligraphy.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/3',
+      galleryUrl: 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
+      isMasterpiece: true,
+      desc: t.artworks.ahnCalligraphy.desc
+    },
+    {
+      id: 'ernest-bethell-daehan-maeil',
+      name: t.artworks.ernestBethell.title,
+      chain: 'TEZOS',
+      price: 'Not for Sale · Tribute 1/1',
+      count: 'Tezos FA2 · #4',
+      editionBadge: lang === 'ko' ? '비매품 헌정작 · 어니스트 베델 (1/1)' : 'Tribute 1/1 · Ernest Bethell (Not for Sale)',
+      image: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeid4h7nf4vbejr3yv2xy26wnt3dyoetfl24bw2csfoft674uiocqga',
+      fallbackImage: 'https://ipfs.io/ipfs/bafybeid4h7nf4vbejr3yv2xy26wnt3dyoetfl24bw2csfoft674uiocqga',
+      ipfsUrl: 'https://amaranth-legal-sole-30.mypinata.cloud/ipfs/bafybeid4h7nf4vbejr3yv2xy26wnt3dyoetfl24bw2csfoft674uiocqga',
+      fitContain: true,
+      url: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/4',
+      ctaLabel: t.artworks.ernestBethell.objktBtn,
+      objktUrl: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/4',
+      galleryUrl: 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
+      isMasterpiece: true,
+      desc: t.artworks.ernestBethell.desc
+    },
+    {
       id: 'nobodys-dog-tezos-master',
       name: t.artworks.nobodysDog.title,
       chain: 'DUAL',
@@ -257,12 +311,12 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
           {lang === 'ko' ? 'WRISTORY 공식 듀얼 큐레이션' : 'WRISTORY Curated Dual Showcase'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (10대 대표작)' : 'WRISTORY On-Chain Archive (10 Curated Works)'}
+          {lang === 'ko' ? 'WRISTORY 온체인 컬렉션 아카이브 (13대 대표작)' : 'WRISTORY On-Chain Archive (13 Curated Works)'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
           {lang === 'ko'
-            ? '최신 1/1 마스터 「Nobody’s Dog」과 Base ERC-721 V2 「세종대왕 나전칠기 어진(14점 · V1 SOVREIGN #293 아카이브)」, 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」부터 「안중근 의사 1-Bit」, 「조국아 울지 마라」, 「훈민정음 v2」, 「메밀꽃 필 무렵」, 「비트코인 피자」까지 연결됩니다.'
-            : 'Featured works across Base, Tezos & NEAR: Nobody’s Dog (Tezos 1/1 × Base 93 Eds), Portrait of King Sejong in Najeon Lacquer V2 (Base ERC-721 · 14 Eds, V1 SOVREIGN #293 archive), Bitcoin secp256k1 #2, AI Agent 3D Security #1, HANGUL CLOCK (1446), Ahn Jung-geun, Do Not Cry Homeland, SOUND ALIGNMENT v2, Buckwheat Flowers, and Bitcoin Pizza.'}
+            ? '최신작 「율곡 이이 나전칠기」·「안중근 유묵 초상」·「어니스트 베델(대한매일신보)」과 「Nobody’s Dog」, Base ERC-721 V2 「세종대왕 나전칠기 어진(2/14)」, 「secp256k1 #2 (NEAR)」, 「AI Agent 3D Security #1」, 「HANGUL CLOCK (1446)」까지 연결됩니다.'
+            : 'Latest works including Yulgok Yi I in Najeon Lacquer, An Jung-geun (Written in His Own Words), Ernest Bethell (Daehan Maeil Sinbo), Nobody’s Dog, King Sejong V2 (Base ERC-721), secp256k1 #2, AI Agent 3D Security #1, and HANGUL CLOCK (1446).'}
         </p>
       </div>
 
@@ -377,6 +431,26 @@ const CollectionView: React.FC<CollectionViewProps> = ({ lang = 'en' }) => {
                     className="py-2.5 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-blue-500/30"
                   >
                     <span>OpenSea (#2)</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : item.id === 'yulgok-yi-i-najeon-lacquer' && item.galleryUrl ? (
+                  <a 
+                    href={item.galleryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-amber-500/30"
+                  >
+                    <span>NAJEON HERITAGE</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ) : (item.id === 'an-jung-geun-calligraphy-portrait' || item.id === 'ernest-bethell-daehan-maeil') && item.galleryUrl ? (
+                  <a 
+                    href={item.galleryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white rounded-lg font-bold transition-all flex items-center justify-center gap-1 border border-amber-500/30"
+                  >
+                    <span>CHARACTERS OF HERITAGE</span>
                     <ExternalLink size={11} />
                   </a>
                 ) : item.galleryUrl ? (
