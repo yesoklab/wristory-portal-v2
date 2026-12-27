@@ -94,16 +94,6 @@ const App: React.FC = () => {
   useEffect(() => {
     checkApiKeyStatus();
 
-    // Auto-show 2026 X-mas Gratitude Card unless dismissed today
-    try {
-      const today = new Date().toISOString().slice(0, 10);
-      if (localStorage.getItem(XMAS_DISMISS_KEY) !== today) {
-        setShowWinterCard(true);
-      }
-    } catch {
-      setShowWinterCard(true);
-    }
-
     // Deep Linking: Auto-navigate to Research / Matrix from Naver Blog widget or Medium link
     try {
       const params = new URLSearchParams(window.location.search);
@@ -218,8 +208,8 @@ const App: React.FC = () => {
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span className="truncate">
             {lang === 'ko' 
-              ? 'Nobody’s Dog (Tezos 1/1 · Base Highlight 93점 2027.01.03) × 세종대왕 나전칠기 어진 V2 (Base ERC-721 · 14점) × secp256k1 #2'
-              : 'Nobody’s Dog (Tezos 1/1 × Base Highlight 93 Eds · 2027-01-03) × King Sejong V2 (Base ERC-721 · 14 Eds) × secp256k1 #2'}
+              ? '율곡 이이 나전칠기 (#0) × 안중근 유묵 초상 (#3) × 어니스트 베델 (#4) — Objkt 실시간 자동 연동'
+              : 'Yulgok Yi I Najeon (#0) × An Jung-geun Calligraphy (#3) × Ernest Bethell (#4) — Live Objkt Sync'}
           </span>
           <button 
             onClick={() => { setActiveTab('COLLECTIONS'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -531,6 +521,24 @@ const App: React.FC = () => {
 
           {/* Curated Core Official Channels */}
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 text-xs">
+            <a 
+              href="https://objkt.com/collections/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/45 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '율곡 이이 · NAJEON HERITAGE' : 'Yulgok Yi I · NAJEON HERITAGE'}</span>
+              <ExternalLink size={11} />
+            </a>
+            <a 
+              href="https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/45 rounded-xl font-bold transition-all flex items-center gap-1.5 active:scale-95"
+            >
+              <span>{lang === 'ko' ? '인물 헤리티지 (안중근 · 베델)' : 'CHARACTERS OF HERITAGE'}</span>
+              <ExternalLink size={11} />
+            </a>
             <a 
               href="https://objkt.com/tokens/KT1T73QpdDyWtMEgVyFAbEH7kJ17HdijD8ff/2" 
               target="_blank" 
