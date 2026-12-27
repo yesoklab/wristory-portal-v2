@@ -13,6 +13,7 @@ export interface ObjktToken {
   fa_contract: string;
   token_id: string;
   name: string;
+  description: string;
   supply: number;
   timestamp: string;
   collectionName: string;
@@ -28,6 +29,9 @@ export interface ObjktFeedData {
   source: 'live' | 'fallback';
   updatedAt: string;
 }
+
+// Flagship pinned work (shown in Slot 01 — excluded when selecting the "Latest Objkt Mint" Slot 02)
+export const FLAGSHIP_YULGOK_KEY = 'KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq:0';
 
 // Fast Pinata GIF overrides for flagship interactive works
 const PINATA_PREVIEW_OVERRIDES: Record<string, string> = {
@@ -86,11 +90,13 @@ export const FALLBACK_OBJKT_TOKENS: ObjktToken[] = [
     fa_contract: 'KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq',
     token_id: '0',
     name: 'Yulgok Yi I in Najeon Lacquer',
+    description:
+      'Neo-Confucian scholar and statesman Yulgok Yi I rendered in interactive najeon chilgi mother-of-pearl lacquer (~14,000 pieces), anchored by Seonghak Jibyo (1575).',
     supply: 1,
     timestamp: '2026-12-27T03:03:04+00:00',
     collectionName: 'WRISTORY: NAJEON HERITAGE',
     imageUrl: PINATA_PREVIEW_OVERRIDES['KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq:0'],
-    fallbackImageUrl: 'https://ipfs.io/ipfs/bafybeif35ohytecaxn7ziuocyqmq4fieyu55vtu6tk7eplnnegry2xze5u',
+    fallbackImageUrl: 'https://dweb.link/ipfs/bafybeif35ohytecaxn7ziuocyqmq4fieyu55vtu6tk7eplnnegry2xze5u',
     url: 'https://objkt.com/tokens/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq/0',
     collectionUrl: 'https://objkt.com/collections/KT1PoP5xeocC2tL5ZwGzyGD7eUnK7Qf4t1hq',
   },
@@ -98,11 +104,13 @@ export const FALLBACK_OBJKT_TOKENS: ObjktToken[] = [
     fa_contract: 'KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
     token_id: '4',
     name: '大韓每日申報 — Ernest Bethell: Let the Paper Live',
+    description:
+      'Interactive tribute honoring Ernest T. Bethell (1872–1909), founder of the Daehan Maeil Sinbo. Not for sale; all economic rights are dedicated to the Bethell Memorial Society and his family.',
     supply: 1,
     timestamp: '2026-12-27T01:31:22+00:00',
     collectionName: 'WRISTORY: CHARACTERS OF HERITAGE',
     imageUrl: PINATA_PREVIEW_OVERRIDES['KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE:4'],
-    fallbackImageUrl: 'https://ipfs.io/ipfs/bafkreid4zyyb6gvsw3jbauqctsfdugqbtgvxson5nvwr2dlq3qeu32uqmi',
+    fallbackImageUrl: 'https://dweb.link/ipfs/bafkreid4zyyb6gvsw3jbauqctsfdugqbtgvxson5nvwr2dlq3qeu32uqmi',
     url: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/4',
     collectionUrl: 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
   },
@@ -110,11 +118,13 @@ export const FALLBACK_OBJKT_TOKENS: ObjktToken[] = [
     fa_contract: 'KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
     token_id: '3',
     name: '安重根 — An Jung-geun: Written in His Own Words',
+    description:
+      'Calligraphy portrait constructed from An Jung-geun’s own prison writings and sealed with his handprint.',
     supply: 1,
     timestamp: '2026-12-26T01:48:04+00:00',
     collectionName: 'WRISTORY: CHARACTERS OF HERITAGE',
     imageUrl: PINATA_PREVIEW_OVERRIDES['KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE:3'],
-    fallbackImageUrl: 'https://ipfs.io/ipfs/bafkreib76ooey4minwe64f5ibkpcczjtlhjuxccx4paixgayosc4jqxqlq',
+    fallbackImageUrl: 'https://dweb.link/ipfs/bafkreib76ooey4minwe64f5ibkpcczjtlhjuxccx4paixgayosc4jqxqlq',
     url: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/3',
     collectionUrl: 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
   },
@@ -122,11 +132,12 @@ export const FALLBACK_OBJKT_TOKENS: ObjktToken[] = [
     fa_contract: 'KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
     token_id: '0',
     name: '島山 — Dosan: A Portrait Built of Characters',
+    description: 'Typographic portrait of independence leader Dosan Ahn Chang-ho.',
     supply: 1,
     timestamp: '2026-12-25T01:45:55+00:00',
     collectionName: 'WRISTORY: CHARACTERS OF HERITAGE',
     imageUrl: 'https://ipfs.io/ipfs/bafkreignpxi3jz7vs5qv2ohutgihn4lxr2ztciewyty7u2gjgprj3453b4',
-    fallbackImageUrl: 'https://cloudflare-ipfs.com/ipfs/bafkreignpxi3jz7vs5qv2ohutgihn4lxr2ztciewyty7u2gjgprj3453b4',
+    fallbackImageUrl: 'https://dweb.link/ipfs/bafkreignpxi3jz7vs5qv2ohutgihn4lxr2ztciewyty7u2gjgprj3453b4',
     url: 'https://objkt.com/tokens/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE/0',
     collectionUrl: 'https://objkt.com/collections/KT1EJaThBtQm1MaAMU3TfT6aXQA5AGbCVfqE',
   },
@@ -137,7 +148,7 @@ const GRAPHQL_QUERY = `
     fa(
       where: { creator_address: { _eq: $creator }, items: { _gt: 0 } }
       order_by: { timestamp: desc }
-      limit: 8
+      limit: 10
     ) {
       contract
       name
@@ -155,6 +166,7 @@ const GRAPHQL_QUERY = `
       fa_contract
       token_id
       name
+      description
       supply
       timestamp
       display_uri
@@ -210,13 +222,15 @@ export async function fetchLiveObjktPortfolio(): Promise<ObjktFeedData> {
       .map((tk: any) => {
         const key = `${tk.fa_contract}:${tk.token_id}`;
         const ipfsDisplay = ipfsToHttp(tk.display_uri || tk.thumbnail_uri, 'https://ipfs.io/ipfs/');
-        const ipfsFallback = ipfsToHttp(tk.display_uri || tk.thumbnail_uri, 'https://cloudflare-ipfs.com/ipfs/');
+        const ipfsFallback = ipfsToHttp(tk.display_uri || tk.thumbnail_uri, 'https://dweb.link/ipfs/');
         const imageUrl = PINATA_PREVIEW_OVERRIDES[key] || ipfsDisplay || ipfsFallback;
-        const fallbackImageUrl = ipfsDisplay || ipfsFallback || imageUrl;
+        const fallbackImageUrl = ipfsFallback || ipfsDisplay || imageUrl;
+        const rawDesc = String(tk.description || '').replace(/\s+/g, ' ').trim();
         return {
           fa_contract: String(tk.fa_contract),
           token_id: String(tk.token_id),
           name: String(tk.name || `Token #${tk.token_id}`),
+          description: rawDesc.length > 260 ? `${rawDesc.slice(0, 260)}…` : rawDesc,
           supply: Number(tk.supply) || 1,
           timestamp: String(tk.timestamp || ''),
           collectionName: String(tk.fa?.name || 'Objkt Collection'),
@@ -226,7 +240,7 @@ export async function fetchLiveObjktPortfolio(): Promise<ObjktFeedData> {
           collectionUrl: `https://objkt.com/collections/${tk.fa_contract}`,
         };
       })
-      .slice(0, 8);
+      .slice(0, 10);
 
     if (collections.length === 0 && tokens.length === 0) {
       throw new Error('Empty Objkt response');
